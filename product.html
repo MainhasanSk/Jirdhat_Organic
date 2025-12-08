@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Products - Jirdath Organic</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'jirdath-green': '#3A5F3D',
+            'spice-orange': '#D9772B',
+            'earth-brown': '#6B4F2A',
+            'mist-white': '#F4F4F1',
+            'charcoal': '#1C1C1C',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            playfair_display: ['Playfair Display', 'serif'],
+            lora: ['Lora', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @font-face {
+      font-family: 'Lora';
+      src: url('https://fonts.gstatic.com/s/lora/v37/0QIvMX1D_JOuMwr7Iw.woff2') format("woff2");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: url('https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgA.woff2') format("woff2");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2') format("woff2");
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    .jirdath-color {
+      color: #3A5F3D !important;
+    }
+    .spice-color {
+      color: #D9772B !important;
+    }
+  </style>
+</head>
+
+<body class="bg-mist-white font-poppins text-charcoal">
+
+  <!-- Main Content -->
+  <main class="py-20">
+    <div class="max-w-6xl mx-auto px-4">
+      
+      <div class="text-center mb-16">
+        <h2 class="text-5xl font-bold font-playfair_display text-charcoal mb-4">
+          Our Premium <span class="spice-color">Spices</span> & Products
+        </h2>
+        <p class="text-xl text-earth-brown font-lora">
+          100% Pure, Farm-Fresh, and Organic from <span class="jirdath-color">Jirdath</span> <span class="jirdath-color">Organic</span>
+        </p>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Product 1: Ginger -->
+        <div class="bg-mist-white shadow-lg rounded-lg overflow-hidden border border-earth-brown/20 hover:shadow-xl transition-all">
+          <div class="h-64 bg-gradient-to-br from-earth-brown/20 to-jirdath-green/20 flex items-center justify-center">
+            <img src="Ginger.jpg" 
+                 alt="Fresh Organic Ginger" 
+                 class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-jirdath-green mb-3 font-lora">Ginger</h3>
+            <p class="text-earth-brown leading-relaxed">
+              Fresh, organic ginger with intense aroma. Perfect for teas, curries, and health remedies. Grown naturally in Assam's fertile soil.
+            </p>
+          </div>
+        </div>
+
+        <!-- Product 2: Turmeric -->
+        <div class="bg-mist-white shadow-lg rounded-lg overflow-hidden border border-earth-brown/20 hover:shadow-xl transition-all">
+          <div class="h-64 bg-gradient-to-br from-spice-orange/20 to-earth-brown/20 flex items-center justify-center">
+            <img src="tarmuric.jpg" 
+                 alt="Pure Turmeric Powder" 
+                 class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-jirdath-green mb-3 font-lora">Turmeric</h3>
+            <p class="text-earth-brown leading-relaxed">
+              High-curcumin turmeric powder with golden color. Powerful anti-inflammatory properties and rich aroma for authentic cooking.
+            </p>
+          </div>
+        </div>
+
+        <!-- Product 3: King Chilli -->
+        <div class="bg-mist-white shadow-lg rounded-lg overflow-hidden border border-earth-brown/20 hover:shadow-xl transition-all">
+          <div class="h-64 bg-gradient-to-br from-red-400/20 to-spice-orange/20 flex items-center justify-center">
+            <img src="king-chilli.jpg" 
+                 alt="King Chilli" 
+                 class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-jirdath-green mb-3 font-lora">King Chilli</h3>
+            <p class="text-earth-brown leading-relaxed">
+              Bhut Jolokia - World's hottest chilli. Intense heat with unique smoky flavor. Carefully dried to preserve natural oils and potency.
+            </p>
+          </div>
+        </div>
+
+        <!-- Product 4: Moringa -->
+        <div class="bg-mist-white shadow-lg rounded-lg overflow-hidden border border-earth-brown/20 hover:shadow-xl transition-all">
+          <div class="h-64 bg-gradient-to-br from-jirdath-green/20 to-green-400/20 flex items-center justify-center">
+            <img src="moringa.webp" 
+                 alt="Moringa Powder" 
+                 class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-jirdath-green mb-3 font-lora">Moringa</h3>
+            <p class="text-earth-brown leading-relaxed">
+              Nutrient-rich superfood packed with vitamins, minerals, and antioxidants. Boost immunity and energy naturally with pure moringa.
+            </p>
+          </div>
+        </div>
+
+        <!-- Product 5: Vegetables -->
+        <div class="bg-mist-white shadow-lg rounded-lg overflow-hidden border border-earth-brown/20 hover:shadow-xl transition-all">
+          <div class="h-64 bg-gradient-to-br from-green-400/20 to-jirdath-green/20 flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop" 
+                 alt="Fresh Organic Vegetables" 
+                 class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-jirdath-green mb-3 font-lora">Vegetables</h3>
+            <p class="text-earth-brown leading-relaxed">
+              Seasonal organic vegetables. Farm-fresh, chemical-free, and full of natural flavor. Harvested daily for maximum freshness.
+            </p>
+          </div>
+        </div>
+
+        <!-- Product 6: Spice Box Combo -->
+        <div class="bg-mist-white shadow-lg rounded-lg overflow-hidden border-2 border-spice-orange hover:shadow-xl transition-all">
+          <div class="bg-spice-orange text-mist-white text-center py-2 font-bold">
+            BEST VALUE
+          </div>
+          <div class="h-64 bg-gradient-to-br from-spice-orange/20 to-jirdath-green/20 flex items-center justify-center">
+            <img src="https://images.unsplash.com/photo-1596040033229-a0b7d5b13f42?w=400&h=300&fit=crop" 
+                 alt="Spice Box Combo" 
+                 class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6">
+            <h3 class="text-2xl font-bold text-jirdath-green mb-3 font-lora">Pure <span class="spice-color">Spice</span> Box</h3>
+            <p class="text-earth-brown leading-relaxed">
+              Complete combo with Turmeric, Ginger, King Chilli, Moringa. Includes Recipe Guide and Purity Certificate for guaranteed quality.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Back to Home Button -->
+      <div class="text-center mt-16">
+        <button onclick="window.location.href='index.html'" class="bg-jirdath-green text-mist-white text-lg px-12 py-4 rounded-md hover:bg-jirdath-green/90 transition-all font-semibold shadow-lg">
+          ← Back to Home
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal text-mist-white py-12 mt-20">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <p class="text-mist-white/80">
+        © 2025 <span class="jirdath-color" style="color: #3A5F3D !important;">Jirdath</span> <span class="jirdath-color" style="color: #3A5F3D !important;">Organic</span>. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
