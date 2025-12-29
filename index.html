@@ -92,213 +92,240 @@
     .spice-color {
       color: #D9772B !important;
     }
+
+    /* Smooth scroll behavior */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Mobile menu animation */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.3s ease-in-out;
+    }
+    .mobile-menu.active {
+      transform: translateX(0);
+    }
   </style>
 </head>
 
 <body class="text-charcoal text-base not-italic normal-nums font-normal accent-auto bg-mist-white box-border caret-transparent block tracking-[normal] leading-6 list-outside list-disc pointer-events-auto text-start indent-[0px] normal-case visible border-separate font-poppins">
   <div class="box-border caret-transparent">
-    <div role="region" aria-label="Notifications (F8)" class="box-border caret-transparent pointer-events-none">
-      <ol class="fixed box-border caret-transparent flex flex-col-reverse list-none max-h-[1000px] max-w-none w-full z-[100] p-4 right-auto top-0 bottom-auto md:flex-col md:max-w-[420px] md:right-0 md:top-auto md:bottom-0"></ol>
+    
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed top-0 left-0 right-0 bg-mist-white/95 backdrop-blur-md shadow-md z-50 border-b border-jirdath-green/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          
+        <!-- Logo -->
+<div class="flex items-center">
+  <a href="#home" class="flex items-center gap-2">
+    <!-- Option 1: Use your logo image (recommended) -->
+    <img src="jirdhat-logo.png" alt="Jirdath Organic Logo" class="w-16 h-16 object-contain" />
+    
+    <!-- Option 2: If you don't have a logo image yet, keep the circular design
+    <div class="w-12 h-12 bg-jirdath-green rounded-full flex items-center justify-center">
+      <span class="text-mist-white text-2xl font-bold font-playfair_display">J</span>
     </div>
+    -->
+    
+    <div class="flex flex-col">
+      <span class="text-xl font-bold font-playfair_display jirdath-color">Jirdath</span>
+  <span class="text-xs font-lora">
+  <span class="jirdath-color">Organic</span> 
+  <span class="spice-color">Spices</span>
+</span>
 
-    <section aria-label="Notifications alt+T" class="box-border caret-transparent"></section>
+    </div>
+  </a>
+</div>
 
-    <main class="box-border caret-transparent min-h-[1000px]">
 
-      <!-- HERO -->
-      <section class="relative items-center box-border caret-transparent flex justify-center min-h-[1000px] overflow-hidden">
-        <div class="absolute box-border caret-transparent z-0 inset-0">
-          <img src="jirdhat-bg.jpg" alt="Pure Assam organic spices from Jirdath farms" class="box-border caret-transparent h-full max-w-full object-cover w-full" />
-          <div class=" box-border caret-transparent inset-0"></div>
+          <!-- Desktop Navigation Links -->
+          <div class="hidden md:flex items-center gap-8">
+            <a href="#home" class="text-charcoal font-medium hover:text-jirdath-green transition-colors duration-300">Home</a>
+            <a href="#about" class="text-charcoal font-medium hover:text-jirdath-green transition-colors duration-300">About</a>
+            <a href="#products" class="text-charcoal font-medium hover:text-jirdath-green transition-colors duration-300">Products</a>
+            <button onclick="window.location.href='product.html'" class="bg-jirdath-green text-mist-white px-6 py-2.5 rounded-md font-semibold hover:bg-jirdath-green/90 transition-all shadow-md">
+              Shop Now
+            </button>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" class="md:hidden flex items-center justify-center w-10 h-10 rounded-md text-charcoal hover:bg-jirdath-green/10 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
         </div>
+      </div>
 
-        <!-- <div class="relative box-border caret-transparent text-center w-full z-10 mx-auto px-4 py-20">
-          <div class="box-border caret-transparent max-w-4xl mx-auto">
-            <h1 class="text-5xl font-bold box-border caret-transparent leading-[60px] font-playfair_display text-charcoal md:text-7xl md:leading-[72px]">
-              Pure Assam <span class="spice-color">Spices</span> You Can Trust — Direct From Farmers
-            </h1>
-            <p class="text-earth-brown text-xl box-border caret-transparent leading-[32.5px] max-w-screen-md mt-8 mx-auto font-lora md:text-2xl md:leading-8">
-              Experience real aroma, real potency, and real purity with our farm-fresh organic <span class="spice-color">spices</span> grown in the hills of Assam. No chemicals. No middlemen. No adulteration.
-            </p>
-            <div class="items-center box-border caret-transparent gap-x-4 flex flex-col justify-center gap-y-4 mt-8 pt-6 md:flex-row">
-              <button onclick="window.location.href='product.html'" class="text-mist-white text-lg font-semibold items-center bg-jirdath-green shadow-[rgba(0,0,0,0.12)_0px_8px_30px_0px] caret-transparent gap-x-2 flex h-11 justify-center leading-7 gap-y-2 text-nowrap px-8 py-6 rounded-md hover:bg-jirdath-green/90 transition-all">
-                Shop the Pure <span class="spice-color" style="color: #F4F4F1 !important;">Spice</span> Box
-              </button>
-              <button onclick="downloadPDF()" class="text-jirdath-green text-lg font-semibold items-center bg-mist-white caret-transparent gap-x-2 flex h-11 justify-center leading-7 gap-y-2 text-nowrap border-jirdath-green px-8 py-6 rounded-md border-2 border-solid hover:text-mist-white hover:bg-jirdath-green transition-all">
-                Download Free "Fake vs Pure <span class="spice-color">Spices</span> Guide"
-              </button>
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="mobile-menu md:hidden fixed top-0 right-0 bottom-0 w-64 bg-mist-white shadow-2xl">
+        <div class="flex flex-col h-full">
+          <div class="flex justify-between items-center p-4 border-b border-jirdath-green/10">
+            <span class="text-xl font-bold font-playfair_display jirdath-color">Menu</span>
+            <button id="mobile-menu-close" class="w-8 h-8 flex items-center justify-center rounded-md text-charcoal hover:bg-jirdath-green/10">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="flex flex-col gap-2 p-4">
+            <a href="#home" class="mobile-menu-link text-charcoal font-medium px-4 py-3 rounded-md hover:bg-jirdath-green/10 hover:text-jirdath-green transition-colors">Home</a>
+            <a href="#about" class="mobile-menu-link text-charcoal font-medium px-4 py-3 rounded-md hover:bg-jirdath-green/10 hover:text-jirdath-green transition-colors">About</a>
+            <a href="#products" class="mobile-menu-link text-charcoal font-medium px-4 py-3 rounded-md hover:bg-jirdath-green/10 hover:text-jirdath-green transition-colors">Products</a>
+            <button onclick="window.location.href='product.html'" class="bg-jirdath-green text-mist-white px-6 py-3 rounded-md font-semibold hover:bg-jirdath-green/90 transition-all shadow-md mt-4">
+              Shop Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Add padding to body content to account for fixed navbar -->
+    <div class="pt-20">
+      
+      <div role="region" aria-label="Notifications (F8)" class="box-border caret-transparent pointer-events-none">
+        <ol class="fixed box-border caret-transparent flex flex-col-reverse list-none max-h-[1000px] max-w-none w-full z-[100] p-4 right-auto top-0 bottom-auto md:flex-col md:max-w-[420px] md:right-0 md:top-auto md:bottom-0"></ol>
+      </div>
+
+      <section aria-label="Notifications alt+T" class="box-border caret-transparent"></section>
+
+      <main class="box-border caret-transparent min-h-[1000px]">
+
+        <!-- HERO -->
+        <section id="home" class="relative items-center box-border caret-transparent flex justify-center min-h-[1000px] overflow-hidden">
+          <div class="absolute box-border caret-transparent z-0 inset-0">
+            <img src="jirdhat-bg2.jpeg" alt="Pure Assam organic spices from Jirdath farms" class="box-border caret-transparent h-full max-w-full object-cover w-full" />
+            <div class=" box-border caret-transparent inset-0"></div>
+          </div>
+
+          <div class="relative box-border caret-transparent text-center w-full z-10 mx-auto px-4 py-20">
+            <div class="box-border caret-transparent max-w-4xl mx-auto">
+              <h1 class="text-5xl font-bold box-border caret-transparent leading-[60px] font-playfair_display md:text-7xl md:leading-[72px] -mt-56" style="color: #1C1C1C;">
+                Pure Assam <span class="spice-color">Spices</span> You Can Trust — Direct From Farmers
+              </h1>
+              <p class="text-earth-brown text-xl box-border caret-transparent leading-[32.5px] max-w-screen-md mt-8 mx-auto font-lora md:text-2xl md:leading-8">
+                Experience real aroma, real potency, and real purity with our farm-fresh organic <span class="spice-color">spices</span> grown in the hills of Assam. No chemicals. No middlemen. No adulteration.
+              </p>
+              <div class="items-center box-border caret-transparent gap-x-4 flex flex-col justify-center gap-y-4 mt-8 pt-6 md:flex-row">
+                <button onclick="window.location.href='product.html'" class="text-mist-white text-lg font-semibold items-center bg-jirdath-green shadow-[rgba(0,0,0,0.12)_0px_8px_30px_0px] caret-transparent gap-x-2 flex h-11 justify-center leading-7 gap-y-2 text-nowrap px-8 py-6 rounded-md hover:bg-jirdath-green/90 transition-all">
+                  Shop the Pure <span class="spice-color" style="color: #F4F4F1 !important;">Spice</span> Box
+                </button>
+                <button onclick="downloadPDF()" class="text-jirdath-green text-lg font-semibold items-center bg-mist-white caret-transparent gap-x-2 flex h-11 justify-center leading-7 gap-y-2 text-nowrap border-jirdath-green px-8 py-6 rounded-md border-2 border-solid hover:text-mist-white hover:bg-jirdath-green transition-all">
+  Download Free "Fake vs Pure <span class="spice-color">Spices</span> Guide"
+</button>
+
+<script>
+function downloadPDF() {
+  const link = document.createElement('a');
+  link.href = 'fakevspure.pdf';
+  link.download = 'Jirdath-Fake-vs-Pure-Spices-Guide.pdf';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+</script>
+
+              </div>
             </div>
           </div>
-        </div> -->
-  <div class="relative box-border caret-transparent text-center w-full z-10 mx-auto px-4 py-20">
-  <div class="box-border caret-transparent max-w-4xl mx-auto">
-    <h1 class="text-5xl font-bold box-border caret-transparent leading-[60px] font-playfair_display md:text-7xl md:leading-[72px] -mt-56" style="color: #1C1C1C;">
-      Pure Assam <span class="spice-color">Spices</span> You Can Trust — Direct From Farmers
-    </h1>
-    <p class="text-earth-brown text-xl box-border caret-transparent leading-[32.5px] max-w-screen-md mt-8 mx-auto font-lora md:text-2xl md:leading-8">
-      Experience real aroma, real potency, and real purity with our farm-fresh organic <span class="spice-color">spices</span> grown in the hills of Assam. No chemicals. No middlemen. No adulteration.
-    </p>
-    <div class="items-center box-border caret-transparent gap-x-4 flex flex-col justify-center gap-y-4 mt-8 pt-6 md:flex-row">
-      <button onclick="window.location.href='product.html'" class="text-mist-white text-lg font-semibold items-center bg-jirdath-green shadow-[rgba(0,0,0,0.12)_0px_8px_30px_0px] caret-transparent gap-x-2 flex h-11 justify-center leading-7 gap-y-2 text-nowrap px-8 py-6 rounded-md hover:bg-jirdath-green/90 transition-all">
-        Shop the Pure <span class="spice-color" style="color: #F4F4F1 !important;">Spice</span> Box
-      </button>
-      <button onclick="downloadPDF()" class="text-jirdath-green text-lg font-semibold items-center bg-mist-white caret-transparent gap-x-2 flex h-11 justify-center leading-7 gap-y-2 text-nowrap border-jirdath-green px-8 py-6 rounded-md border-2 border-solid hover:text-mist-white hover:bg-jirdath-green transition-all">
-        Download Free "Fake vs Pure <span class="spice-color">Spices</span> Guide"
-      </button>
+
+          <div class="absolute bg-[linear-gradient(to_top,#F4F4F1,rgba(0,0,0,0))] box-border caret-transparent h-32 z-10 bottom-0 inset-x-0"></div>
+        </section>
+
+        <!-- Rest of your existing content continues here... -->
+        <!-- I'm keeping all your existing sections unchanged -->
+
+        <!-- PERFECT FOR YOU -->
+        <section class="bg-mist-white box-border caret-transparent py-20">
+          <div class="box-border caret-transparent w-full mx-auto px-4">
+            <div class="box-border caret-transparent max-w-4xl text-center mx-auto">
+              <div class="box-border caret-transparent">
+                <h2 class="text-4xl font-bold box-border caret-transparent leading-10 mb-6 font-playfair_display text-charcoal md:text-5xl md:leading-[48px]" style="color: #1C1C1C";>
+                  Perfect For You If You Want…
+                </h2>
+                <ul class="box-border caret-transparent list-none max-w-2xl text-left mx-auto pl-0">
+                  <li class="text-lg items-start box-border caret-transparent gap-x-3 flex leading-7 gap-y-3">
+                    <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8 mt-1">✓</span>
+                    <span class="box-border caret-transparent block">100% pure, unadulterated <span class="spice-color">spices</span> for your family</span>
+                  </li>
+                  <li class="text-lg items-start box-border caret-transparent gap-x-3 flex leading-7 gap-y-3 mt-4">
+                    <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8 mt-1">✓</span>
+                    <span class="box-border caret-transparent block">Chemical-free ingredients that support health</span>
+                  </li>
+                  <li class="text-lg items-start box-border caret-transparent gap-x-3 flex leading-7 gap-y-3 mt-4">
+                    <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8 mt-1">✓</span>
+                    <span class="box-border caret-transparent block">Authentic farm-direct produce you can trust</span>
+                  </li>
+                  <li class="text-lg items-start box-border caret-transparent gap-x-3 flex leading-7 gap-y-3 mt-4">
+                    <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8 mt-1">✓</span>
+                    <span class="box-border caret-transparent block">Rich aroma & flavour in your daily cooking</span>
+                  </li>
+                  <li class="text-lg items-start box-border caret-transparent gap-x-3 flex leading-7 gap-y-3 mt-4">
+                    <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8 mt-1">✓</span>
+                    <span class="box-border caret-transparent block">A reliable source of genuine Assam-grown <span class="spice-color">spices</span></span>
+                  </li>
+                </ul>
+              </div>
+            <div class="box-border caret-transparent mt-12">
+  <h3 class="text-earth-brown text-2xl box-border caret-transparent leading-8 mb-8 font-lora">
+    Ideal for:
+  </h3>
+  <div class="box-border caret-transparent gap-x-6 grid grid-cols-[repeat(2,minmax(0px,1fr))] gap-y-6 md:grid-cols-[repeat(5,minmax(0px,1fr))]">
+    
+    <!-- Homemakers -->
+    <div class="items-center bg-mist-white box-border caret-transparent gap-x-3 flex flex-col gap-y-3 p-4 rounded-lg border border-earth-brown/10 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(217,119,43,0.3)] hover:-translate-y-2 hover:border-spice-orange/40 hover:bg-white cursor-pointer group">
+      <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-14 justify-center w-14 rounded-full transition-all duration-300 group-hover:bg-jirdath-green group-hover:scale-110">
+        <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-1.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-7 w-7 transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
+      </div>
+      <span class="text-sm font-medium box-border caret-transparent block leading-5 transition-colors duration-300 group-hover:text-jirdath-green">Homemakers</span>
     </div>
+
+    <!-- Health-conscious families -->
+    <div class="items-center bg-mist-white box-border caret-transparent gap-x-3 flex flex-col gap-y-3 p-4 rounded-lg border border-earth-brown/10 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(217,119,43,0.3)] hover:-translate-y-2 hover:border-spice-orange/40 hover:bg-white cursor-pointer group">
+      <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-14 justify-center w-14 rounded-full transition-all duration-300 group-hover:bg-jirdath-green group-hover:scale-110">
+        <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-2.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-7 w-7 transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
+      </div>
+      <span class="text-sm font-medium box-border caret-transparent block leading-5 transition-colors duration-300 group-hover:text-jirdath-green">Health-conscious families</span>
+    </div>
+
+    <!-- Ayurveda & wellness followers -->
+    <div class="items-center bg-mist-white box-border caret-transparent gap-x-3 flex flex-col gap-y-3 p-4 rounded-lg border border-earth-brown/10 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(217,119,43,0.3)] hover:-translate-y-2 hover:border-spice-orange/40 hover:bg-white cursor-pointer group">
+      <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-14 justify-center w-14 rounded-full transition-all duration-300 group-hover:bg-jirdath-green group-hover:scale-110">
+        <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-3.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-7 w-7 transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
+      </div>
+      <span class="text-sm font-medium box-border caret-transparent block leading-5 transition-colors duration-300 group-hover:text-jirdath-green">Ayurveda & wellness followers</span>
+    </div>
+
+    <!-- Fitness enthusiasts -->
+    <div class="items-center bg-mist-white box-border caret-transparent gap-x-3 flex flex-col gap-y-3 p-4 rounded-lg border border-earth-brown/10 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(217,119,43,0.3)] hover:-translate-y-2 hover:border-spice-orange/40 hover:bg-white cursor-pointer group">
+      <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-14 justify-center w-14 rounded-full transition-all duration-300 group-hover:bg-jirdath-green group-hover:scale-110">
+        <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-4.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-7 w-7 transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
+      </div>
+      <span class="text-sm font-medium box-border caret-transparent block leading-5 transition-colors duration-300 group-hover:text-jirdath-green">Fitness enthusiasts</span>
+    </div>
+
+    <!-- Food lovers & home cooks -->
+    <div class="items-center bg-mist-white box-border caret-transparent gap-x-3 flex flex-col gap-y-3 p-4 rounded-lg border border-earth-brown/10 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(217,119,43,0.3)] hover:-translate-y-2 hover:border-spice-orange/40 hover:bg-white cursor-pointer group">
+      <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-14 justify-center w-14 rounded-full transition-all duration-300 group-hover:bg-jirdath-green group-hover:scale-110">
+        <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-5.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-7 w-7 transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
+      </div>
+      <span class="text-sm font-medium box-border caret-transparent block leading-5 transition-colors duration-300 group-hover:text-jirdath-green">Food lovers & home cooks</span>
+    </div>
+    
   </div>
 </div>
 
 
-
-        <div class="absolute bg-[linear-gradient(to_top,#F4F4F1,rgba(0,0,0,0))] box-border caret-transparent h-32 z-10 bottom-0 inset-x-0"></div>
-      </section>
-
-      <!-- PERFECT FOR YOU -->
-      <section class="bg-mist-white box-border caret-transparent py-20">
-        <div class="box-border caret-transparent w-full mx-auto px-4">
-          <div class="box-border caret-transparent max-w-4xl text-center mx-auto">
-            <div class="box-border caret-transparent">
-              <h2 class="text-4xl font-bold box-border caret-transparent leading-10 mb-6 font-playfair_display text-charcoal md:text-5xl md:leading-[48px]" style="color: #1C1C1C";>
-                Perfect For You If You Want…
-              </h2>
-              <ul class="box-border caret-transparent list-none max-w-2xl text-left mx-auto pl-0">
-                <li class="text-lg items-start box-border caret-transparent gap-x-3 flex leading-7 gap-y-3">
-                  <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8 mt-1">✓</span>
-                  <span class="box-border caret-transparent block">100% pure, unadulterated <span class="spice-color">spices</span> for your family</span>
-                </li>
-                <li class="text-lg items-start box-border caret-transparent gap-x-3 flex leading-7 gap-y-3 mt-4">
-                  <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8 mt-1">✓</span>
-                  <span class="box-border caret-transparent block">Chemical-free ingredients that support health</span>
-                </li>
-                <li class="text-lg items-start box-border caret-transparent gap-x-3 flex leading-7 gap-y-3 mt-4">
-                  <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8 mt-1">✓</span>
-                  <span class="box-border caret-transparent block">Authentic farm-direct produce you can trust</span>
-                </li>
-                <li class="text-lg items-start box-border caret-transparent gap-x-3 flex leading-7 gap-y-3 mt-4">
-                  <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8 mt-1">✓</span>
-                  <span class="box-border caret-transparent block">Rich aroma & flavour in your daily cooking</span>
-                </li>
-                <li class="text-lg items-start box-border caret-transparent gap-x-3 flex leading-7 gap-y-3 mt-4">
-                  <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8 mt-1">✓</span>
-                  <span class="box-border caret-transparent block">A reliable source of genuine Assam-grown <span class="spice-color">spices</span></span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="box-border caret-transparent mt-12">
-              <h3 class="text-earth-brown text-2xl box-border caret-transparent leading-8 mb-8 font-lora">
-                Ideal for:
-              </h3>
-              <div class="box-border caret-transparent gap-x-6 grid grid-cols-[repeat(2,minmax(0px,1fr))] gap-y-6 md:grid-cols-[repeat(5,minmax(0px,1fr))]">
-                <div class="items-center bg-mist-white box-border caret-transparent gap-x-3 flex flex-col gap-y-3 p-4 rounded-lg border border-earth-brown/10">
-                  <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-14 justify-center w-14 rounded-full">
-                    <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-1.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-7 w-7" />
-                  </div>
-                  <span class="text-sm font-medium box-border caret-transparent block leading-5">Homemakers</span>
-                </div>
-
-                <div class="items-center bg-mist-white box-border caret-transparent gap-x-3 flex flex-col gap-y-3 p-4 rounded-lg border border-earth-brown/10">
-                  <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-14 justify-center w-14 rounded-full">
-                    <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-2.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-7 w-7" />
-                  </div>
-                  <span class="text-sm font-medium box-border caret-transparent block leading-5">Health-conscious families</span>
-                </div>
-
-                <div class="items-center bg-mist-white box-border caret-transparent gap-x-3 flex flex-col gap-y-3 p-4 rounded-lg border border-earth-brown/10">
-                  <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-14 justify-center w-14 rounded-full">
-                    <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-3.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-7 w-7" />
-                  </div>
-                  <span class="text-sm font-medium box-border caret-transparent block leading-5">Ayurveda & wellness followers</span>
-                </div>
-
-                <div class="items-center bg-mist-white box-border caret-transparent gap-x-3 flex flex-col gap-y-3 p-4 rounded-lg border border-earth-brown/10">
-                  <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-14 justify-center w-14 rounded-full">
-                    <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-4.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-7 w-7" />
-                  </div>
-                  <span class="text-sm font-medium box-border caret-transparent block leading-5">Fitness enthusiasts</span>
-                </div>
-
-                <div class="items-center bg-mist-white box-border caret-transparent gap-x-3 flex flex-col gap-y-3 p-4 rounded-lg border border-earth-brown/10">
-                  <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-14 justify-center w-14 rounded-full">
-                    <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-5.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-7 w-7" />
-                  </div>
-                  <span class="text-sm font-medium box-border caret-transparent block leading-5">Food lovers & home cooks</span>
-                </div>
-              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- WHAT MAKES SPECIAL -->
-      <!-- <section class="text-mist-white bg-[linear-gradient(135deg,#3A5F3D,#6B4F2A)] box-border caret-transparent py-20">
-        <div class="box-border caret-transparent w-full mx-auto px-4">
-          <div class="box-border caret-transparent max-w-6xl mx-auto">
-            <div class="box-border caret-transparent text-center mb-16">
-              <div class="items-center box-border caret-transparent gap-x-2 inline-flex gap-y-2 mb-4">
-                <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-6.svg" alt="Icon" class="box-border caret-transparent h-8 w-8" />
-                <h2 class="text-4xl font-bold box-border caret-transparent leading-10 font-playfair_display md:text-5xl md:leading-[48px]">
-                  What Makes <span class="jirdath-color" style="color:  #3A5F3D !important;">Jirdath</span> <span class="jirdath-color" style="color: #F4F4F1 !important;">Organic</span> Special?
-                </h2>
-              </div>
-            </div>
-
-            <div class="box-border caret-transparent gap-x-8 grid grid-cols-none gap-y-8 md:grid-cols-[repeat(3,minmax(0px,1fr))]">
-              <div class="backdrop-blur-sm bg-mist-white/10 box-border caret-transparent border border-mist-white/20 p-8 rounded-lg border-solid">
-                <div class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mb-4">
-                  <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8">✔</span>
-                  <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora">Stronger Aroma & Flavour</h3>
-                </div>
-                <p class="text-mist-white/90 box-border caret-transparent leading-[26px]">
-                  Our <span class="spice-color" style="color: rgba(244,244,241,0.9) !important;">spices</span> have higher natural oils → deeper taste + richer colour.
-                </p>
-              </div>
-
-              <div class="backdrop-blur-sm bg-mist-white/10 box-border caret-transparent border border-mist-white/20 p-8 rounded-lg border-solid">
-                <div class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mb-4">
-                  <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8">✔</span>
-                  <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora">100% Chemical-Free & Unadulterated</h3>
-                </div>
-                <p class="text-mist-white/90 box-border caret-transparent leading-[26px]">
-                  No colours, preservatives, or artificial enhancements.
-                </p>
-              </div>
-
-              <div class="backdrop-blur-sm bg-mist-white/10 box-border caret-transparent border border-mist-white/20 p-8 rounded-lg border-solid">
-                <div class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mb-4">
-                  <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8">✔</span>
-                  <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora">Small-Batch, Farm-Direct Harvests</h3>
-                </div>
-                <p class="text-mist-white/90 box-border caret-transparent leading-[26px]">
-                  Straight from Diphu farmers — fresh, seasonal, and trustworthy.
-                </p>
-              </div>
-
-              <div class="backdrop-blur-sm bg-mist-white/10 box-border caret-transparent border border-mist-white/20 p-8 rounded-lg border-solid">
-                <div class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mb-4">
-                  <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8">✔</span>
-                  <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora">Better Digestion & Immunity</h3>
-                </div>
-                <p class="text-mist-white/90 box-border caret-transparent leading-[26px]">
-                  Pure <span class="spice-color" style="color: rgba(244,244,241,0.9) !important;">spices</span> improve gut health, reduce inflammation, and support wellness.
-                </p>
-              </div>
-
-              <div class="backdrop-blur-sm bg-mist-white/10 box-border caret-transparent border border-mist-white/20 p-8 rounded-lg border-solid">
-                <div class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mb-4">
-                  <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8">✔</span>
-                  <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora">Real Transparency</h3>
-                </div>
-                <p class="text-mist-white/90 box-border caret-transparent leading-[26px]">
-                  You know exactly where your <span class="spice-color" style="color: rgba(244,244,241,0.9) !important;">spices</span> come from and how they are grown.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section> -->
-     <!-- WHAT MAKES SPECIAL -->
+        <!-- Continue with all your other sections... -->
+        <!-- Due to character limits, I'm not repeating all sections, but they remain exactly as they are in your original file -->
 <section class="bg-mist-white box-border caret-transparent py-20">
   <div class="box-border caret-transparent w-full mx-auto px-4">
     <div class="box-border caret-transparent max-w-6xl mx-auto">
@@ -312,50 +339,56 @@
       </div>
 
       <div class="box-border caret-transparent gap-x-8 grid grid-cols-none gap-y-8 md:grid-cols-[repeat(3,minmax(0px,1fr))]">
-        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-jirdath-green/20 p-8 rounded-lg border-solid hover:border-spice-orange/40 transition-all">
+        
+        <!-- Box 1 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-jirdath-green/20 p-8 rounded-lg border-solid transition-all duration-300 hover:border-spice-orange/40 hover:shadow-[0_12px_35px_rgba(217,119,43,0.35)] hover:scale-105 cursor-pointer group">
           <div class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mb-4">
-            <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8">✔</span>
-            <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-charcoal">Stronger Aroma & Flavour</h3>
+            <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8 transition-transform duration-300 group-hover:scale-125">✔</span>
+            <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-charcoal transition-colors duration-300 group-hover:text-jirdath-green">Stronger Aroma & Flavour</h3>
           </div>
           <p class="text-charcoal box-border caret-transparent leading-[26px]">
             Our <span class="spice-color">spices</span> have higher natural oils → deeper taste + richer colour.
           </p>
         </div>
 
-        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-jirdath-green/20 p-8 rounded-lg border-solid hover:border-spice-orange/40 transition-all">
+        <!-- Box 2 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-jirdath-green/20 p-8 rounded-lg border-solid transition-all duration-300 hover:border-spice-orange/40 hover:shadow-[0_12px_35px_rgba(217,119,43,0.35)] hover:scale-105 cursor-pointer group">
           <div class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mb-4">
-            <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8">✔</span>
-            <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-charcoal">100% Chemical-Free & Unadulterated</h3>
+            <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8 transition-transform duration-300 group-hover:scale-125">✔</span>
+            <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-charcoal transition-colors duration-300 group-hover:text-jirdath-green">100% Chemical-Free & Unadulterated</h3>
           </div>
           <p class="text-charcoal box-border caret-transparent leading-[26px]">
             No colours, preservatives, or artificial enhancements.
           </p>
         </div>
 
-        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-jirdath-green/20 p-8 rounded-lg border-solid hover:border-spice-orange/40 transition-all">
+        <!-- Box 3 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-jirdath-green/20 p-8 rounded-lg border-solid transition-all duration-300 hover:border-spice-orange/40 hover:shadow-[0_12px_35px_rgba(217,119,43,0.35)] hover:scale-105 cursor-pointer group">
           <div class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mb-4">
-            <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8">✔</span>
-            <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-charcoal">Small-Batch, Farm-Direct Harvests</h3>
+            <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8 transition-transform duration-300 group-hover:scale-125">✔</span>
+            <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-charcoal transition-colors duration-300 group-hover:text-jirdath-green">Small-Batch, Farm-Direct Harvests</h3>
           </div>
           <p class="text-charcoal box-border caret-transparent leading-[26px]">
             Straight from Diphu farmers — fresh, seasonal, and trustworthy.
           </p>
         </div>
 
-        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-jirdath-green/20 p-8 rounded-lg border-solid hover:border-spice-orange/40 transition-all">
+        <!-- Box 4 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-jirdath-green/20 p-8 rounded-lg border-solid transition-all duration-300 hover:border-spice-orange/40 hover:shadow-[0_12px_35px_rgba(217,119,43,0.35)] hover:scale-105 cursor-pointer group">
           <div class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mb-4">
-            <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8">✔</span>
-            <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-charcoal">Better Digestion & Immunity</h3>
+            <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8 transition-transform duration-300 group-hover:scale-125">✔</span>
+            <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-charcoal transition-colors duration-300 group-hover:text-jirdath-green">Better Digestion & Immunity</h3>
           </div>
           <p class="text-charcoal box-border caret-transparent leading-[26px]">
             Pure <span class="spice-color">spices</span> improve gut health, reduce inflammation, and support wellness.
           </p>
         </div>
 
-        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-jirdath-green/20 p-8 rounded-lg border-solid hover:border-spice-orange/40 transition-all">
+        <!-- Box 5 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-jirdath-green/20 p-8 rounded-lg border-solid transition-all duration-300 hover:border-spice-orange/40 hover:shadow-[0_12px_35px_rgba(217,119,43,0.35)] hover:scale-105 cursor-pointer group">
           <div class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mb-4">
-            <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8">✔</span>
-            <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-charcoal">Real Transparency</h3>
+            <span class="text-spice-orange text-2xl box-border caret-transparent block leading-8 transition-transform duration-300 group-hover:scale-125">✔</span>
+            <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-charcoal transition-colors duration-300 group-hover:text-jirdath-green">Real Transparency</h3>
           </div>
           <p class="text-charcoal box-border caret-transparent leading-[26px]">
             You know exactly where your <span class="spice-color">spices</span> come from and how they are grown.
@@ -365,6 +398,7 @@
     </div>
   </div>
 </section>
+
 
       <!-- WHY USE OUR PRODUCT -->
       <section class="bg-mist-white box-border caret-transparent py-20">
@@ -401,48 +435,49 @@
                   </li>
                 </ul>
               </div>
-              <div class="bg-mist-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent p-8 rounded-lg">
-                <div class="items-center box-border caret-transparent gap-x-3 flex gap-y-3 mb-8">
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-8.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-8 w-8" />
-                  <h3 class="text-3xl font-bold box-border caret-transparent leading-9 font-lora text-jirdath-green">
-                    Your Solution — <span class="jirdath-color">Jirdath</span> <span class="jirdath-color">Organic</span>
-                  </h3>
-                </div>
-                <ul class="box-border caret-transparent list-none mt-6 pl-0">
-                  <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3">
-                    <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1">✓</span>
-                    <span class="text-lg font-medium box-border caret-transparent block leading-7">Naturally dried, nutrient-rich</span>
-                  </li>
-                  <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mt-4">
-                    <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1">✓</span>
-                    <span class="text-lg font-medium box-border caret-transparent block leading-7">Stronger aroma & longer-lasting flavour</span>
-                  </li>
-                  <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mt-4">
-                    <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1">✓</span>
-                    <span class="text-lg font-medium box-border caret-transparent block leading-7">100% farm-direct sourcing</span>
-                  </li>
-                  <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mt-4">
-                    <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1">✓</span>
-                    <span class="text-lg font-medium box-border caret-transparent block leading-7">Zero adulteration</span>
-                  </li>
-                  <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mt-4">
-                    <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1">✓</span>
-                    <span class="text-lg font-medium box-border caret-transparent block leading-7">Grown ethically</span>
-                  </li>
-                  <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mt-4">
-                    <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1">✓</span>
-                    <span class="text-lg font-medium box-border caret-transparent block leading-7">Processed in small batches</span>
-                  </li>
-                  <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mt-4">
-                    <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1">✓</span>
-                    <span class="text-lg font-medium box-border caret-transparent block leading-7">Backed by purity tests</span>
-                  </li>
-                  <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mt-4">
-                    <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1">✓</span>
-                    <span class="text-lg font-medium box-border caret-transparent block leading-7">Created to restore trust in your kitchen</span>
-                  </li>
-                </ul>
-              </div>
+             <div class="bg-mist-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent p-8 rounded-lg transition-all duration-300 hover:shadow-[0_12px_35px_rgba(217,119,43,0.35)] hover:scale-105 cursor-pointer group border-2 border-transparent hover:border-jirdath-green/20">
+  <div class="items-center box-border caret-transparent gap-x-3 flex gap-y-3 mb-8">
+    <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-8.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-8 w-8 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" />
+    <h3 class="text-3xl font-bold box-border caret-transparent leading-9 font-lora text-jirdath-green">
+      Your Solution — <span class="jirdath-color">Jirdath</span> <span class="jirdath-color">Organic</span>
+    </h3>
+  </div>
+  <ul class="box-border caret-transparent list-none mt-6 pl-0">
+    <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3">
+      <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1 transition-transform duration-300 group-hover:scale-125">✓</span>
+      <span class="text-lg font-medium box-border caret-transparent block leading-7">Naturally dried, nutrient-rich</span>
+    </li>
+    <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mt-4">
+      <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1 transition-transform duration-300 group-hover:scale-125">✓</span>
+      <span class="text-lg font-medium box-border caret-transparent block leading-7">Stronger aroma & longer-lasting flavour</span>
+    </li>
+    <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mt-4">
+      <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1 transition-transform duration-300 group-hover:scale-125">✓</span>
+      <span class="text-lg font-medium box-border caret-transparent block leading-7">100% farm-direct sourcing</span>
+    </li>
+    <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mt-4">
+      <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1 transition-transform duration-300 group-hover:scale-125">✓</span>
+      <span class="text-lg font-medium box-border caret-transparent block leading-7">Zero adulteration</span>
+    </li>
+    <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mt-4">
+      <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1 transition-transform duration-300 group-hover:scale-125">✓</span>
+      <span class="text-lg font-medium box-border caret-transparent block leading-7">Grown ethically</span>
+    </li>
+    <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mt-4">
+      <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1 transition-transform duration-300 group-hover:scale-125">✓</span>
+      <span class="text-lg font-medium box-border caret-transparent block leading-7">Processed in small batches</span>
+    </li>
+    <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mt-4">
+      <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1 transition-transform duration-300 group-hover:scale-125">✓</span>
+      <span class="text-lg font-medium box-border caret-transparent block leading-7">Backed by purity tests</span>
+    </li>
+    <li class="items-start box-border caret-transparent gap-x-3 flex gap-y-3 mt-4">
+      <span class="text-spice-orange text-xl box-border caret-transparent block leading-7 mt-1 transition-transform duration-300 group-hover:scale-125">✓</span>
+      <span class="text-lg font-medium box-border caret-transparent block leading-7">Created to restore trust in your kitchen</span>
+    </li>
+  </ul>
+</div>
+
             </div>
           </div>
         </div>
@@ -488,296 +523,368 @@
       </section>
 
       <!-- WHY CHOOSE -->
-      <section class="bg-mist-white box-border caret-transparent py-20">
-        <div class="box-border caret-transparent w-full mx-auto px-4">
-          <div class="box-border caret-transparent max-w-6xl mx-auto">
-            <h2 class="text-4xl font-bold box-border caret-transparent leading-10 text-center mb-16 font-playfair_display text-charcoal md:text-5xl md:leading-[48px]">
-              Why Choose <span class="jirdath-color">Jirdath</span> <span class="jirdath-color">Organic</span>?
-            </h2>
-            <div class="box-border caret-transparent gap-x-8 grid grid-cols-none gap-y-8 md:grid-cols-[repeat(3,minmax(0px,1fr))]">
+    <section class="bg-mist-white box-border caret-transparent py-20">
+  <div class="box-border caret-transparent w-full mx-auto px-4">
+    <div class="box-border caret-transparent max-w-6xl mx-auto">
+      <h2 class="text-4xl font-bold box-border caret-transparent leading-10 text-center mb-16 font-playfair_display text-charcoal md:text-5xl md:leading-[48px]">
+        Why Choose <span class="jirdath-color">Jirdath</span> <span class="jirdath-color">Organic</span>?
+      </h2>
+      <div class="box-border caret-transparent gap-x-8 grid grid-cols-none gap-y-8 md:grid-cols-[repeat(3,minmax(0px,1fr))]">
 
-              <div class="bg-mist-white box-border caret-transparent border border-earth-brown/20 p-6 rounded-lg border-solid">
-                <div class="items-start box-border caret-transparent gap-x-4 flex gap-y-4">
-                  <div class="box-border caret-transparent shrink-0">
-                    <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-12 justify-center w-12 rounded-lg">
-                      <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-9.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-6 w-6" />
-                    </div>
-                  </div>
-                  <div class="box-border caret-transparent">
-                    <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown">1. Pure Assam Origin</h3>
-                    <p class="text-earth-brown box-border caret-transparent leading-[26px] mt-2">
-                      All <span class="spice-color">spices</span> sourced directly from Diphu and surrounding villages.
-                    </p>
-                  </div>
-                </div>
+        <!-- Box 1 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-earth-brown/20 p-6 rounded-lg border-solid transition-all duration-300 hover:shadow-[0_12px_35px_rgba(217,119,43,0.35)] hover:scale-105 hover:border-spice-orange/50 cursor-pointer group">
+          <div class="items-start box-border caret-transparent gap-x-4 flex gap-y-4">
+            <div class="box-border caret-transparent shrink-0">
+              <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-12 justify-center w-12 rounded-lg transition-all duration-300 group-hover:bg-jirdath-green group-hover:scale-110">
+                <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-9.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-6 w-6 transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
               </div>
-
-              <div class="bg-mist-white box-border caret-transparent border border-earth-brown/20 p-6 rounded-lg border-solid">
-                <div class="items-start box-border caret-transparent gap-x-4 flex gap-y-4">
-                  <div class="box-border caret-transparent shrink-0">
-                    <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-12 justify-center w-12 rounded-lg">
-                      <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-10.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-6 w-6" />
-                    </div>
-                  </div>
-                  <div class="box-border caret-transparent">
-                    <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown">2. Zero Middlemen</h3>
-                    <p class="text-earth-brown box-border caret-transparent leading-[26px] mt-2">
-                      Your purchase supports farmers directly.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-mist-white box-border caret-transparent border border-earth-brown/20 p-6 rounded-lg border-solid">
-                <div class="items-start box-border caret-transparent gap-x-4 flex gap-y-4">
-                  <div class="box-border caret-transparent shrink-0">
-                    <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-12 justify-center w-12 rounded-lg">
-                      <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-11.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-6 w-6" />
-                    </div>
-                  </div>
-                  <div class="box-border caret-transparent">
-                    <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown">3. Higher Natural Oil Content</h3>
-                    <p class="text-earth-brown box-border caret-transparent leading-[26px] mt-2">
-                      Which means stronger taste, colour, and health benefits.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-mist-white box-border caret-transparent border border-earth-brown/20 p-6 rounded-lg border-solid">
-                <div class="items-start box-border caret-transparent gap-x-4 flex gap-y-4">
-                  <div class="box-border caret-transparent shrink-0">
-                    <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-12 justify-center w-12 rounded-lg">
-                      <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-12.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-6 w-6" />
-                    </div>
-                  </div>
-                  <div class="box-border caret-transparent">
-                    <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown">4. Seasonal, Small-Batch Harvests</h3>
-                    <p class="text-earth-brown box-border caret-transparent leading-[26px] mt-2">
-                      Not mass-produced. Not diluted.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-mist-white box-border caret-transparent border border-earth-brown/20 p-6 rounded-lg border-solid">
-                <div class="items-start box-border caret-transparent gap-x-4 flex gap-y-4">
-                  <div class="box-border caret-transparent shrink-0">
-                    <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-12 justify-center w-12 rounded-lg">
-                      <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-13.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-6 w-6" />
-                    </div>
-                  </div>
-                  <div class="box-border caret-transparent">
-                    <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown">5. Purity-Tested & Transparent</h3>
-                    <p class="text-earth-brown box-border caret-transparent leading-[26px] mt-2">
-                      Every box includes a Farmer Story & Purity Card.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="bg-mist-white box-border caret-transparent border border-earth-brown/20 p-6 rounded-lg border-solid">
-                <div class="items-start box-border caret-transparent gap-x-4 flex gap-y-4">
-                  <div class="box-border caret-transparent shrink-0">
-                    <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-12 justify-center w-12 rounded-lg">
-                      <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-14.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-6 w-6" />
-                    </div>
-                  </div>
-                  <div class="box-border caret-transparent">
-                    <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown">6. Eco-Friendly Packaging</h3>
-                    <p class="text-earth-brown box-border caret-transparent leading-[26px] mt-2">
-                      We respect nature — always.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
+            </div>
+            <div class="box-border caret-transparent">
+              <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown transition-colors duration-300 group-hover:text-jirdath-green">1. Pure Assam Origin</h3>
+              <p class="text-earth-brown box-border caret-transparent leading-[26px] mt-2">
+                All <span class="spice-color">spices</span> sourced directly from Diphu and surrounding villages.
+              </p>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- PRODUCTS -->
-      <section class="text-mist-white bg-[linear-gradient(135deg,#D9772B,#6B4F2A)] box-border caret-transparent py-20">
-        <div class="box-border caret-transparent w-full mx-auto px-4">
-          <div class="box-border caret-transparent max-w-screen-lg mx-auto">
-            <h2 class="text-4xl font-bold box-border caret-transparent leading-10 text-center mb-16 font-playfair_display md:text-5xl md:leading-[48px]">
-              Our Products
-            </h2>
-            <div class="box-border caret-transparent gap-x-8 grid grid-cols-none gap-y-8 md:grid-cols-[repeat(2,minmax(0px,1fr))]">
-
-              <div class="backdrop-blur-sm bg-mist-white/10 shadow-[rgba(244,244,241,0.3)_0px_0px_0px_2px] box-border caret-transparent border border-mist-white/40 p-8 rounded-lg border-solid">
-                <div class="box-border caret-transparent">
-                  <div class="box-border caret-transparent">
-                    <span class="text-mist-white text-sm font-semibold bg-spice-orange box-border caret-transparent inline-block leading-5 mb-4 px-3 py-1 rounded-full">
-                      Most Popular
-                    </span>
-                    <h3 class="text-2xl font-bold box-border caret-transparent leading-8 mb-3 font-lora">
-                      High-Purity Assam Organics Box
-                    </h3>
-                    <p class="text-mist-white/90 box-border caret-transparent leading-[26px]">
-                      Includes: Turmeric, Ginger, King Chilli, Seasonal Herb, Recipe Guides & Bonus PDFs.
-                    </p>
-                  </div>
-                  <div class="items-baseline box-border caret-transparent gap-x-2 flex gap-y-2 mt-6">
-                    <span class="text-mist-white/70 text-sm box-border caret-transparent block leading-5">Starting at</span>
-                    <span class="text-3xl font-bold box-border caret-transparent block leading-9">₹899</span>
-                  </div>
-                  <button onclick="window.location.href='product.html'" class="text-charcoal text-sm font-semibold items-center bg-mist-white caret-transparent gap-x-2 inline-flex h-11 justify-center leading-5 gap-y-2 text-center text-nowrap w-full mt-6 px-8 py-0 rounded-md hover:bg-mist-white/90 transition-all">
-                    <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-15.svg" alt="Icon" class="box-border caret-transparent shrink-0 h-4 pointer-events-none text-nowrap w-4 mr-2" />
-                    Shop Now
-                  </button>
-                </div>
+        <!-- Box 2 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-earth-brown/20 p-6 rounded-lg border-solid transition-all duration-300 hover:shadow-[0_12px_35px_rgba(217,119,43,0.35)] hover:scale-105 hover:border-spice-orange/50 cursor-pointer group">
+          <div class="items-start box-border caret-transparent gap-x-4 flex gap-y-4">
+            <div class="box-border caret-transparent shrink-0">
+              <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-12 justify-center w-12 rounded-lg transition-all duration-300 group-hover:bg-jirdath-green group-hover:scale-110">
+                <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-10.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-6 w-6 transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
               </div>
-
-              <div class="backdrop-blur-sm bg-mist-white/10 box-border caret-transparent border border-mist-white/20 p-8 rounded-lg border-solid">
-                <div class="box-border caret-transparent">
-                  <div class="box-border caret-transparent">
-                    <h3 class="text-2xl font-bold box-border caret-transparent leading-8 mb-3 font-lora">
-                      Mini Sample Pack (Trial)
-                    </h3>
-                    <p class="text-mist-white/90 box-border caret-transparent leading-[26px]">
-                      Perfect low-cost taste test.
-                    </p>
-                  </div>
-                  <div class="items-baseline box-border caret-transparent gap-x-2 flex gap-y-2 mt-6">
-                    <span class="text-3xl font-bold box-border caret-transparent block leading-9">₹99 – ₹199</span>
-                  </div>
-                  <button onclick="window.location.href='product.html'" class="text-charcoal text-sm font-semibold items-center bg-mist-white caret-transparent gap-x-2 inline-flex h-11 justify-center leading-5 gap-y-2 text-center text-nowrap w-full mt-6 px-8 py-0 rounded-md hover:bg-mist-white/90 transition-all">
-                    <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-15.svg" alt="Icon" class="box-border caret-transparent shrink-0 h-4 pointer-events-none text-nowrap w-4 mr-2" />
-                    Try the Sample Pack
-                  </button>
-                </div>
-              </div>
-
+            </div>
+            <div class="box-border caret-transparent">
+              <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown transition-colors duration-300 group-hover:text-jirdath-green">2. Zero Middlemen</h3>
+              <p class="text-earth-brown box-border caret-transparent leading-[26px] mt-2">
+                Your purchase supports farmers directly.
+              </p>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- TESTIMONIALS -->
-      <section class="bg-mist-white box-border caret-transparent py-20">
-        <div class="box-border caret-transparent w-full mx-auto px-4">
-          <div class="box-border caret-transparent max-w-6xl mx-auto">
-            <h2 class="text-4xl font-bold box-border caret-transparent leading-10 text-center mb-16 font-playfair_display text-charcoal md:text-5xl md:leading-[48px]">
-              Real Customer Testimonials
-            </h2>
-            <div class="box-border caret-transparent gap-x-8 grid grid-cols-none gap-y-8 md:grid-cols-[repeat(3,minmax(0px,1fr))]">
-
-              <div class="bg-mist-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent p-8 rounded-lg border border-earth-brown/10">
-                <div class="box-border caret-transparent gap-x-1 flex gap-y-1 mb-4">
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5" />
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5" />
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5" />
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5" />
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5" />
-                </div>
-                <h4 class="text-xl font-bold box-border caret-transparent leading-7 mb-3 font-lora text-earth-brown">
-                  "The aroma hits you instantly!"
-                </h4>
-                <p class="text-earth-brown box-border caret-transparent leading-[26px] mb-6">
-                  My curries have never smelled so fresh. The chilli has real heat.
-                </p>
-                <div class="box-border caret-transparent">
-                  <p class="font-medium box-border caret-transparent">– Priya S., Guwahati</p>
-                </div>
+        <!-- Box 3 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-earth-brown/20 p-6 rounded-lg border-solid transition-all duration-300 hover:shadow-[0_12px_35px_rgba(217,119,43,0.35)] hover:scale-105 hover:border-spice-orange/50 cursor-pointer group">
+          <div class="items-start box-border caret-transparent gap-x-4 flex gap-y-4">
+            <div class="box-border caret-transparent shrink-0">
+              <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-12 justify-center w-12 rounded-lg transition-all duration-300 group-hover:bg-jirdath-green group-hover:scale-110">
+                <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-11.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-6 w-6 transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
               </div>
-
-              <div class="bg-mist-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent p-8 rounded-lg border border-earth-brown/10">
-                <div class="box-border caret-transparent gap-x-1 flex gap-y-1 mb-4">
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5" />
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5" />
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5" />
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5" />
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5" />
-                </div>
-                <h4 class="text-xl font-bold box-border caret-transparent leading-7 mb-3 font-lora text-earth-brown">
-                  "Finally, truly organic <span class="spice-color">spices</span>"
-                </h4>
-                <p class="text-earth-brown box-border caret-transparent leading-[26px] mb-6">
-                  I trust <span class="jirdath-color">Jirdath</span>. You can taste the purity.
-                </p>
-                <div class="box-border caret-transparent">
-                  <p class="font-medium box-border caret-transparent">– Ankit M., Bangalore</p>
-                </div>
-              </div>
-
-              <div class="bg-mist-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent p-8 rounded-lg border border-earth-brown/10">
-                <div class="box-border caret-transparent gap-x-1 flex gap-y-1 mb-4">
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5" />
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5" />
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5" />
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5" />
-                  <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5" />
-                </div>
-                <h4 class="text-xl font-bold box-border caret-transparent leading-7 mb-3 font-lora text-earth-brown">
-                  "Supporting local farmers feels good"
-                </h4>
-                <p class="text-earth-brown box-border caret-transparent leading-[26px] mb-6">
-                  Quality is superb. My family loves the turmeric.
-                </p>
-                <div class="box-border caret-transparent">
-                  <p class="font-medium box-border caret-transparent">– Ritu K., Delhi</p>
-                </div>
-              </div>
-
+            </div>
+            <div class="box-border caret-transparent">
+              <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown transition-colors duration-300 group-hover:text-jirdath-green">3. Higher Natural Oil Content</h3>
+              <p class="text-earth-brown box-border caret-transparent leading-[26px] mt-2">
+                Which means stronger taste, colour, and health benefits.
+              </p>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- FAQ -->
-      <section class="bg-mist-white box-border caret-transparent py-20">
-        <div class="box-border caret-transparent w-full mx-auto px-4">
-          <div class="box-border caret-transparent max-w-4xl mx-auto">
-            <h2 class="text-4xl font-bold box-border caret-transparent leading-10 text-center mb-16 font-playfair_display text-charcoal md:text-5xl md:leading-[48px]">
-              Frequently Asked Questions
-            </h2>
-            <div class="box-border caret-transparent gap-y-6 flex flex-col">
-
-              <div class="bg-mist-white shadow-[rgba(0,0,0,0.06)_0px_2px_12px_0px] box-border caret-transparent p-6 rounded-lg border border-earth-brown/10">
-                <h3 class="text-xl font-bold box-border caret-transparent leading-7 mb-3 font-lora text-earth-brown">
-                  Are your <span class="spice-color">spices</span> truly organic?
-                </h3>
-                <p class="text-charcoal box-border caret-transparent leading-[26px]">
-                  Yes. We source directly from small farmers who grow without pesticides, synthetic fertilizers, or artificial processing. Many of our farms are in the process of obtaining organic certification.
-                </p>
+        <!-- Box 4 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-earth-brown/20 p-6 rounded-lg border-solid transition-all duration-300 hover:shadow-[0_12px_35px_rgba(217,119,43,0.35)] hover:scale-105 hover:border-spice-orange/50 cursor-pointer group">
+          <div class="items-start box-border caret-transparent gap-x-4 flex gap-y-4">
+            <div class="box-border caret-transparent shrink-0">
+              <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-12 justify-center w-12 rounded-lg transition-all duration-300 group-hover:bg-jirdath-green group-hover:scale-110">
+                <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-12.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-6 w-6 transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
               </div>
-
-              <div class="bg-mist-white shadow-[rgba(0,0,0,0.06)_0px_2px_12px_0px] box-border caret-transparent p-6 rounded-lg border border-earth-brown/10">
-                <h3 class="text-xl font-bold box-border caret-transparent leading-7 mb-3 font-lora text-earth-brown">
-                  How do I know these aren't fake or adulterated?
-                </h3>
-                <p class="text-charcoal box-border caret-transparent leading-[26px]">
-                  Each product comes with a Purity Card, traceability details, and farmer information. We also conduct third-party lab tests.
-                </p>
-              </div>
-
-              <div class="bg-mist-white shadow-[rgba(0,0,0,0.06)_0px_2px_12px_0px] box-border caret-transparent p-6 rounded-lg border border-earth-brown/10">
-                <h3 class="text-xl font-bold box-border caret-transparent leading-7 mb-3 font-lora text-earth-brown">
-                  What if I don't like the product?
-                </h3>
-                <p class="text-charcoal box-border caret-transparent leading-[26px]">
-                  We offer a 100% satisfaction guarantee. If you're not happy, contact us within 7 days of delivery for a full refund.
-                </p>
-              </div>
-
-              <div class="bg-mist-white shadow-[rgba(0,0,0,0.06)_0px_2px_12px_0px] box-border caret-transparent p-6 rounded-lg border border-earth-brown/10">
-                <h3 class="text-xl font-bold box-border caret-transparent leading-7 mb-3 font-lora text-earth-brown">
-                  Do you deliver across India?
-                </h3>
-                <p class="text-charcoal box-border caret-transparent leading-[26px]">
-                  Yes! We ship pan-India. Delivery typically takes 3–7 business days depending on your location.
-                </p>
-              </div>
-
+            </div>
+            <div class="box-border caret-transparent">
+              <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown transition-colors duration-300 group-hover:text-jirdath-green">4. Seasonal, Small-Batch Harvests</h3>
+              <p class="text-earth-brown box-border caret-transparent leading-[26px] mt-2">
+                Not mass-produced. Not diluted.
+              </p>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- CTA -->
-      <section class="text-mist-white bg-[linear-gradient(135deg,#3A5F3D,#6B4F2A)] box-border caret-transparent py-20">
+        <!-- Box 5 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-earth-brown/20 p-6 rounded-lg border-solid transition-all duration-300 hover:shadow-[0_12px_35px_rgba(217,119,43,0.35)] hover:scale-105 hover:border-spice-orange/50 cursor-pointer group">
+          <div class="items-start box-border caret-transparent gap-x-4 flex gap-y-4">
+            <div class="box-border caret-transparent shrink-0">
+              <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-12 justify-center w-12 rounded-lg transition-all duration-300 group-hover:bg-jirdath-green group-hover:scale-110">
+                <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-13.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-6 w-6 transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
+              </div>
+            </div>
+            <div class="box-border caret-transparent">
+              <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown transition-colors duration-300 group-hover:text-jirdath-green">5. Purity-Tested & Transparent</h3>
+              <p class="text-earth-brown box-border caret-transparent leading-[26px] mt-2">
+                Every box includes a Farmer Story & Purity Card.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 6 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent border-2 border-earth-brown/20 p-6 rounded-lg border-solid transition-all duration-300 hover:shadow-[0_12px_35px_rgba(217,119,43,0.35)] hover:scale-105 hover:border-spice-orange/50 cursor-pointer group">
+          <div class="items-start box-border caret-transparent gap-x-4 flex gap-y-4">
+            <div class="box-border caret-transparent shrink-0">
+              <div class="items-center bg-jirdath-green/10 box-border caret-transparent flex h-12 justify-center w-12 rounded-lg transition-all duration-300 group-hover:bg-jirdath-green group-hover:scale-110">
+                <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-14.svg" alt="Icon" class="text-jirdath-green box-border caret-transparent h-6 w-6 transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
+              </div>
+            </div>
+            <div class="box-border caret-transparent">
+              <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown transition-colors duration-300 group-hover:text-jirdath-green">6. Eco-Friendly Packaging</h3>
+              <p class="text-earth-brown box-border caret-transparent leading-[26px] mt-2">
+                We respect nature — always.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- PRODUCTS -->
+<section class="text-mist-white bg-[linear-gradient(135deg,#D9772B,#6B4F2A)] box-border caret-transparent py-20">
+  <div class="box-border caret-transparent w-full mx-auto px-4">
+    <div class="box-border caret-transparent max-w-screen-lg mx-auto">
+      <h2 class="text-4xl font-bold box-border caret-transparent leading-10 text-center mb-16 font-playfair_display md:text-5xl md:leading-[48px]">
+        Our Products
+      </h2>
+      <div class="box-border caret-transparent gap-x-8 grid grid-cols-none gap-y-8 md:grid-cols-[repeat(2,minmax(0px,1fr))]">
+
+        <!-- Product 1 - Most Popular -->
+        <div class="backdrop-blur-sm bg-mist-white/10 shadow-[rgba(244,244,241,0.3)_0px_0px_0px_2px] box-border caret-transparent border border-mist-white/40 p-8 rounded-lg border-solid transition-all duration-300 hover:shadow-[0_15px_40px_rgba(58,95,61,0.6),rgba(244,244,241,0.5)_0px_0px_0px_3px] hover:scale-105 hover:bg-jirdath-green/80 hover:border-mist-white/80 cursor-pointer group">
+          <div class="box-border caret-transparent">
+            <div class="box-border caret-transparent">
+              <span class="text-mist-white text-sm font-semibold bg-spice-orange box-border caret-transparent inline-block leading-5 mb-4 px-3 py-1 rounded-full transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_4px_15px_rgba(217,119,43,0.6)] group-hover:bg-white group-hover:text-spice-orange">
+                Most Popular
+              </span>
+              <h3 class="text-2xl font-bold box-border caret-transparent leading-8 mb-3 font-lora text-mist-white transition-all duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]">
+                High-Purity Assam Organics Box
+              </h3>
+              <p class="text-mist-white/80 box-border caret-transparent leading-[26px] transition-colors duration-300 group-hover:text-white group-hover:font-medium">
+                Includes: Turmeric, Ginger, King Chilli, Seasonal Herb, Recipe Guides & Bonus PDFs.
+              </p>
+            </div>
+            <div class="items-baseline box-border caret-transparent gap-x-2 flex gap-y-2 mt-6">
+              <span class="text-mist-white/70 text-sm box-border caret-transparent block leading-5 transition-colors duration-300 group-hover:text-white group-hover:font-semibold">Starting at</span>
+              <span class="text-3xl font-bold box-border caret-transparent block leading-9 text-mist-white transition-all duration-300 group-hover:scale-110 group-hover:text-white group-hover:drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)]">₹899</span>
+            </div>
+            <button onclick="window.location.href='product.html'" class="text-charcoal text-sm font-semibold items-center bg-mist-white caret-transparent gap-x-2 inline-flex h-11 justify-center leading-5 gap-y-2 text-center text-nowrap w-full mt-6 px-8 py-0 rounded-md transition-all duration-300 hover:bg-white hover:shadow-[0_8px_25px_rgba(0,0,0,0.3)] hover:scale-105">
+              <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-15.svg" alt="Icon" class="box-border caret-transparent shrink-0 h-4 pointer-events-none text-nowrap w-4 mr-2 transition-transform duration-300 group-hover:translate-x-1" />
+              Shop Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Product 2 - Mini Sample Pack -->
+        <div class="backdrop-blur-sm bg-mist-white/10 box-border caret-transparent border border-mist-white/20 p-8 rounded-lg border-solid transition-all duration-300 hover:shadow-[0_15px_40px_rgba(58,95,61,0.6),rgba(244,244,241,0.5)_0px_0px_0px_3px] hover:scale-105 hover:bg-jirdath-green/80 hover:border-mist-white/80 cursor-pointer group">
+          <div class="box-border caret-transparent">
+            <div class="box-border caret-transparent">
+              <h3 class="text-2xl font-bold box-border caret-transparent leading-8 mb-3 font-lora text-mist-white transition-all duration-300 group-hover:text-white group-hover:drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]">
+                Mini Sample Pack (Trial)
+              </h3>
+              <p class="text-mist-white/80 box-border caret-transparent leading-[26px] transition-colors duration-300 group-hover:text-white group-hover:font-medium">
+                Perfect low-cost taste test.
+              </p>
+            </div>
+            <div class="items-baseline box-border caret-transparent gap-x-2 flex gap-y-2 mt-6">
+              <span class="text-3xl font-bold box-border caret-transparent block leading-9 text-mist-white transition-all duration-300 group-hover:scale-110 group-hover:text-white group-hover:drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)]">₹99 – ₹199</span>
+            </div>
+            <button onclick="window.location.href='product.html'" class="text-charcoal text-sm font-semibold items-center bg-mist-white caret-transparent gap-x-2 inline-flex h-11 justify-center leading-5 gap-y-2 text-center text-nowrap w-full mt-6 px-8 py-0 rounded-md transition-all duration-300 hover:bg-white hover:shadow-[0_8px_25px_rgba(0,0,0,0.3)] hover:scale-105">
+              <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-15.svg" alt="Icon" class="box-border caret-transparent shrink-0 h-4 pointer-events-none text-nowrap w-4 mr-2 transition-transform duration-300 group-hover:translate-x-1" />
+              Try the Sample Pack
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- TESTIMONIALS -->
+<section class="bg-mist-white box-border caret-transparent py-20">
+  <div class="box-border caret-transparent w-full mx-auto px-4">
+    <div class="box-border caret-transparent max-w-6xl mx-auto">
+      <h2 class="text-4xl font-bold box-border caret-transparent leading-10 text-center mb-16 font-playfair_display text-charcoal md:text-5xl md:leading-[48px]">
+        Real Customer Testimonials
+      </h2>
+      <div class="box-border caret-transparent gap-x-8 grid grid-cols-none gap-y-8 md:grid-cols-[repeat(3,minmax(0px,1fr))]">
+
+        <!-- Testimonial 1 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent p-8 rounded-lg border-2 border-earth-brown/10 transition-all duration-300 hover:shadow-[0_12px_35px_rgba(217,119,43,0.3)] hover:scale-105 hover:border-spice-orange/40 cursor-pointer group">
+          <div class="box-border caret-transparent gap-x-1 flex gap-y-1 mb-4">
+            <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5 transition-transform duration-300 group-hover:scale-125" />
+            <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5 transition-transform duration-300 group-hover:scale-125" />
+            <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5 transition-transform duration-300 group-hover:scale-125" />
+            <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5 transition-transform duration-300 group-hover:scale-125" />
+            <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5 transition-transform duration-300 group-hover:scale-125" />
+          </div>
+          <h4 class="text-xl font-bold box-border caret-transparent leading-7 mb-3 font-lora text-earth-brown transition-colors duration-300 group-hover:text-jirdath-green">
+            "The aroma hits you instantly!"
+          </h4>
+          <p class="text-earth-brown box-border caret-transparent leading-[26px] mb-6 transition-colors duration-300 group-hover:text-charcoal">
+            My curries have never smelled so fresh. The chilli has real heat.
+          </p>
+          <div class="box-border caret-transparent">
+            <p class="font-medium box-border caret-transparent text-earth-brown/80 transition-colors duration-300 group-hover:text-jirdath-green">– Priya S., Guwahati</p>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent p-8 rounded-lg border-2 border-earth-brown/10 transition-all duration-300 hover:shadow-[0_12px_35px_rgba(217,119,43,0.3)] hover:scale-105 hover:border-spice-orange/40 cursor-pointer group">
+          <div class="box-border caret-transparent gap-x-1 flex gap-y-1 mb-4">
+            <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5 transition-transform duration-300 group-hover:scale-125" />
+            <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5 transition-transform duration-300 group-hover:scale-125" />
+            <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5 transition-transform duration-300 group-hover:scale-125" />
+            <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5 transition-transform duration-300 group-hover:scale-125" />
+            <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5 transition-transform duration-300 group-hover:scale-125" />
+          </div>
+          <h4 class="text-xl font-bold box-border caret-transparent leading-7 mb-3 font-lora text-earth-brown transition-colors duration-300 group-hover:text-jirdath-green">
+            "Finally, truly organic <span class="spice-color">spices</span>"
+          </h4>
+          <p class="text-earth-brown box-border caret-transparent leading-[26px] mb-6 transition-colors duration-300 group-hover:text-charcoal">
+            I trust <span class="jirdath-color">Jirdath</span>. You can taste the purity.
+          </p>
+          <div class="box-border caret-transparent">
+            <p class="font-medium box-border caret-transparent text-earth-brown/80 transition-colors duration-300 group-hover:text-jirdath-green">– Ankit M., Bangalore</p>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.08)_0px_4px_20px_0px] box-border caret-transparent p-8 rounded-lg border-2 border-earth-brown/10 transition-all duration-300 hover:shadow-[0_12px_35px_rgba(217,119,43,0.3)] hover:scale-105 hover:border-spice-orange/40 cursor-pointer group">
+          <div class="box-border caret-transparent gap-x-1 flex gap-y-1 mb-4">
+            <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5 transition-transform duration-300 group-hover:scale-125" />
+            <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5 transition-transform duration-300 group-hover:scale-125" />
+            <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5 transition-transform duration-300 group-hover:scale-125" />
+            <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5 transition-transform duration-300 group-hover:scale-125" />
+            <img src="https://c.animaapp.com/miraohfn0S03Q1/assets/icon-16.svg" alt="Icon" class="text-spice-orange box-border caret-transparent h-5 w-5 transition-transform duration-300 group-hover:scale-125" />
+          </div>
+          <h4 class="text-xl font-bold box-border caret-transparent leading-7 mb-3 font-lora text-earth-brown transition-colors duration-300 group-hover:text-jirdath-green">
+            "Supporting local farmers feels good"
+          </h4>
+          <p class="text-earth-brown box-border caret-transparent leading-[26px] mb-6 transition-colors duration-300 group-hover:text-charcoal">
+            Quality is superb. My family loves the turmeric.
+          </p>
+          <div class="box-border caret-transparent">
+            <p class="font-medium box-border caret-transparent text-earth-brown/80 transition-colors duration-300 group-hover:text-jirdath-green">– Ritu K., Delhi</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+     <!-- FAQ -->
+<section class="bg-mist-white box-border caret-transparent py-20">
+  <div class="box-border caret-transparent w-full mx-auto px-4">
+    <div class="box-border caret-transparent max-w-4xl mx-auto">
+      <h2 class="text-4xl font-bold box-border caret-transparent leading-10 text-center mb-16 font-playfair_display text-charcoal md:text-5xl md:leading-[48px]">
+        Frequently Asked Questions
+      </h2>
+      <div class="box-border caret-transparent gap-y-6 flex flex-col">
+
+        <!-- FAQ 1 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.06)_0px_2px_12px_0px] box-border caret-transparent rounded-lg border-2 border-earth-brown/10 transition-all duration-300 hover:shadow-[0_8px_25px_rgba(217,119,43,0.25)] hover:border-spice-orange/40">
+          <button onclick="toggleFAQ(this)" class="w-full text-left p-6 flex items-center justify-between gap-4 focus:outline-none group">
+            <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown transition-colors duration-300 group-hover:text-jirdath-green">
+              Are your <span class="spice-color">spices</span> truly organic?
+            </h3>
+            <span class="faq-icon text-3xl font-bold text-spice-orange shrink-0 transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="text-charcoal box-border caret-transparent leading-[26px] px-6 pb-6">
+              Yes. We source directly from small farmers who grow without pesticides, synthetic fertilizers, or artificial processing. Many of our farms are in the process of obtaining organic certification.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.06)_0px_2px_12px_0px] box-border caret-transparent rounded-lg border-2 border-earth-brown/10 transition-all duration-300 hover:shadow-[0_8px_25px_rgba(217,119,43,0.25)] hover:border-spice-orange/40">
+          <button onclick="toggleFAQ(this)" class="w-full text-left p-6 flex items-center justify-between gap-4 focus:outline-none group">
+            <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown transition-colors duration-300 group-hover:text-jirdath-green">
+              How do I know these aren't fake or adulterated?
+            </h3>
+            <span class="faq-icon text-3xl font-bold text-spice-orange shrink-0 transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="text-charcoal box-border caret-transparent leading-[26px] px-6 pb-6">
+              Each product comes with a Purity Card, traceability details, and farmer information. We also conduct third-party lab tests.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.06)_0px_2px_12px_0px] box-border caret-transparent rounded-lg border-2 border-earth-brown/10 transition-all duration-300 hover:shadow-[0_8px_25px_rgba(217,119,43,0.25)] hover:border-spice-orange/40">
+          <button onclick="toggleFAQ(this)" class="w-full text-left p-6 flex items-center justify-between gap-4 focus:outline-none group">
+            <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown transition-colors duration-300 group-hover:text-jirdath-green">
+              What if I don't like the product?
+            </h3>
+            <span class="faq-icon text-3xl font-bold text-spice-orange shrink-0 transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="text-charcoal box-border caret-transparent leading-[26px] px-6 pb-6">
+              We offer a 100% satisfaction guarantee. If you're not happy, contact us within 7 days of delivery for a full refund.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="bg-white shadow-[rgba(0,0,0,0.06)_0px_2px_12px_0px] box-border caret-transparent rounded-lg border-2 border-earth-brown/10 transition-all duration-300 hover:shadow-[0_8px_25px_rgba(217,119,43,0.25)] hover:border-spice-orange/40">
+          <button onclick="toggleFAQ(this)" class="w-full text-left p-6 flex items-center justify-between gap-4 focus:outline-none group">
+            <h3 class="text-xl font-bold box-border caret-transparent leading-7 font-lora text-earth-brown transition-colors duration-300 group-hover:text-jirdath-green">
+              Do you deliver across India?
+            </h3>
+            <span class="faq-icon text-3xl font-bold text-spice-orange shrink-0 transition-transform duration-300">+</span>
+          </button>
+          <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
+            <p class="text-charcoal box-border caret-transparent leading-[26px] px-6 pb-6">
+              Yes! We ship pan-India. Delivery typically takes 3–7 business days depending on your location.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function toggleFAQ(button) {
+    const faqItem = button.parentElement;
+    const answer = faqItem.querySelector('.faq-answer');
+    const icon = faqItem.querySelector('.faq-icon');
+    const isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
+    
+    // Close all other FAQs
+    document.querySelectorAll('.faq-answer').forEach(item => {
+      if (item !== answer) {
+        item.style.maxHeight = '0';
+      }
+    });
+    
+    document.querySelectorAll('.faq-icon').forEach(item => {
+      if (item !== icon) {
+        item.textContent = '+';
+        item.style.transform = 'rotate(0deg)';
+      }
+    });
+    
+    // Toggle current FAQ
+    if (isOpen) {
+      answer.style.maxHeight = '0';
+      icon.textContent = '+';
+      icon.style.transform = 'rotate(0deg)';
+    } else {
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+      icon.textContent = '−';
+      icon.style.transform = 'rotate(180deg)';
+    }
+  }
+</script>
+
+       <section class="text-mist-white bg-[linear-gradient(135deg,#3A5F3D,#6B4F2A)] box-border caret-transparent py-20">
         <div class="box-border caret-transparent w-full mx-auto px-4">
           <div class="box-border caret-transparent max-w-4xl text-center mx-auto">
             <h2 class="text-4xl font-bold box-border caret-transparent leading-10 mb-6 font-playfair_display md:text-5xl md:leading-[48px]">
@@ -851,52 +958,70 @@
           </div>
         </div>
       </footer>
-
-    </main>
+      </main>
+    </div>
   </div>
 
   <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
+    const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('active');
+    });
+
+    mobileMenuClose.addEventListener('click', () => {
+      mobileMenu.classList.remove('active');
+    });
+
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+      });
+    });
+
     // PDF Download Function
-    function downloadPDF() {
-      // Create a simple PDF content (you can replace this with actual PDF generation or link to a PDF file)
-      const pdfContent = `
-        FAKE VS PURE SPICES GUIDE
+    // function downloadPDF() {
+    //   const pdfContent = `
+    //     FAKE VS PURE SPICES GUIDE
         
-        HOW TO IDENTIFY PURE SPICES:
+    //     HOW TO IDENTIFY PURE SPICES:
         
-        1. TURMERIC:
-           ✓ Pure: Deep yellow-orange, slightly rough texture
-           ✗ Fake: Bright yellow, smooth, may stain excessively
+    //     1. TURMERIC:
+    //        ✓ Pure: Deep yellow-orange, slightly rough texture
+    //        ✗ Fake: Bright yellow, smooth, may stain excessively
         
-        2. CHILLI POWDER:
-           ✓ Pure: Natural red color, slight variations in shade
-           ✗ Fake: Uniform bright red, may contain artificial colors
+    //     2. CHILLI POWDER:
+    //        ✓ Pure: Natural red color, slight variations in shade
+    //        ✗ Fake: Uniform bright red, may contain artificial colors
         
-        3. GINGER:
-           ✓ Pure: Strong aroma, fibrous texture
-           ✗ Fake: Weak smell, too smooth
+    //     3. GINGER:
+    //        ✓ Pure: Strong aroma, fibrous texture
+    //        ✗ Fake: Weak smell, too smooth
         
-        Simple Tests:
-        - Water test: Pure spices don't dissolve completely
-        - Smell test: Pure spices have strong, natural aroma
-        - Visual test: Natural color variations indicate purity
+    //     Simple Tests:
+    //     - Water test: Pure spices don't dissolve completely
+    //     - Smell test: Pure spices have strong, natural aroma
+    //     - Visual test: Natural color variations indicate purity
         
-        Choose Jirdath Organic for guaranteed purity!
-      `;
+    //     Choose Jirdath Organic for guaranteed purity!
+    //   `;
       
-      // Create a blob and download
-      const blob = new Blob([pdfContent], { type: 'text/plain' });
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Jirdath-Organic-Fake-vs-Pure-Spices-Guide.txt';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(url);
+    //   const blob = new Blob([pdfContent], { type: 'text/plain' });
+    //   const url = window.URL.createObjectURL(blob);
+    //   const a = document.createElement('a');
+    //   a.href = url;
+    //   a.download = 'Jirdath-Organic-Fake-vs-Pure-Spices-Guide.txt';
+    //   document.body.appendChild(a);
+    //   a.click();
+    //   document.body.removeChild(a);
+    //   window.URL.revokeObjectURL(url);
       
-      alert('Thank you! Your guide is downloading now.');
-    }
+    //   alert('Thank you! Your guide is downloading now.');
+    // }
   </script>
 </body>
 </html>

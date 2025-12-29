@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jirdath Organic – Pure Assam Spices</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'jirdath-green': '#3A5F3D',
+            'spice-orange': '#D9772B',
+            'earth-brown': '#6B4F2A',
+            'mist-white': '#F4F4F1',
+            'charcoal': '#1C1C1C',
+          },
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            playfair_display: ['Playfair Display', 'serif'],
+            lora: ['Lora', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #F4F4F1;
+      color: #1C1C1C;
+    }
+
+    /* Smooth Scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Navigation Styles */
+    .navbar {
+      background: #F4F4F1;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.4s ease;
+    }
+
+    .navbar-scrolled {
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-link {
+      position: relative;
+      color: #1C1C1C;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: #D9772B;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #D9772B;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Logo Animation */
+    .logo-container {
+      transition: transform 0.3s ease;
+    }
+
+    .logo-container:hover {
+      transform: scale(1.05);
+    }
+
+    /* Hero Section - Professional Style */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(58, 95, 61, 0.85) 0%, rgba(107, 79, 42, 0.75) 100%);
+    }
+
+    /* Ideal Card - Smooth Scale Effect */
+    .ideal-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      background: white;
+    }
+
+    .ideal-card:hover {
+      transform: scale(1.15);
+      box-shadow: 0 20px 40px rgba(217, 119, 43, 0.25);
+      border-color: #D9772B;
+      z-index: 10;
+    }
+
+    .icon-circle {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .ideal-card:hover .icon-circle {
+      background: linear-gradient(135deg, #3A5F3D 0%, #D9772B 100%);
+      transform: scale(1.1);
+    }
+
+    .ideal-card:hover .icon-circle svg {
+      color: white;
+    }
+
+    /* Feature Cards - Professional Hover */
+    .feature-card {
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(58, 95, 61, 0.15);
+      border-color: #3A5F3D;
+    }
+
+    /* Modal Styles - Creative Design */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(28, 28, 28, 0.85);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .modal.active {
+      display: flex;
+      opacity: 1;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: white;
+      margin: auto;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 24px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+      transform: scale(0.8) translateY(-50px);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      overflow: hidden;
+    }
+
+    .modal.active .modal-content {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Journey Popup - Creative Design */
+    .journey-popup {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(58, 95, 61, 0.95);
+      backdrop-filter: blur(15px);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .journey-popup.active {
+      display: flex;
+      opacity: 1;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .journey-content {
+      background: linear-gradient(135deg, #F4F4F1 0%, white 100%);
+      width: 90%;
+      max-width: 550px;
+      border-radius: 30px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      transform: scale(0.7) rotateX(20deg);
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .journey-popup.active .journey-content {
+      transform: scale(1) rotateX(0deg);
+    }
+
+    /* Decorative Elements for Journey Popup */
+    .journey-content::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(217, 119, 43, 0.1) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Button Hover Effects */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(217, 119, 43, 0.3);
+    }
+
+    /* Input Focus Effects */
+    .custom-input {
+      transition: all 0.3s ease;
+    }
+
+    .custom-input:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(58, 95, 61, 0.15);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #F4F4F1;
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border-radius: 0 0 20px 20px;
+      transform: translateY(-20px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu.active {
+      display: block;
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #F4F4F1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #3A5F3D, #D9772B);
+      border-radius: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D9772B;
+    }
+
+    /* Fade In Animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    /* Section Divider */
+    .section-divider {
+      height: 3px;
+      width: 80px;
+      background: linear-gradient(90deg, #3A5F3D, #D9772B);
+      margin: 0 auto 2rem;
+      border-radius: 2px;
+    }
+
+    /* Leaf Icons Animation */
+    .leaf-icon {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Success Message Animation */
+    @keyframes successPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .success-message {
+      animation: successPulse 0.5s ease;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION BAR -->
+  <nav id="navbar" class="navbar fixed w-full top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        
+        <!-- Logo -->
+        <div class="flex-shrink-0">
+  <a href="#home" class="logo-container flex items-center gap-3">
+    <!-- Logo Image - No background color -->
+    <div class="w-14 h-14 rounded-full flex items-center justify-center shadow-lg overflow-hidden">
+      <img src="jirdhat-logo.png" alt="Jirdath Organic Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <span class="text-jirdath-green text-2xl font-bold font-playfair_display hidden bg-gradient-to-br from-jirdath-green to-spice-orange w-14 h-14 rounded-full items-center justify-center" style="display: none;">JO</span>
+    </div>
+    
+    <div class="flex flex-col">
+      <span class="text-jirdath-green text-2xl font-bold font-playfair_display leading-none">
+        Jirdath
+      </span>
+      <span class="text-spice-orange text-xs font-semibold tracking-wider leading-none">ORGANIC SPICES</span>
+    </div>
+  </a>
+</div>
+
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#home" class="nav-link text-base">Home</a>
+          <a href="#about" class="nav-link text-base">About</a>
+          <a href="product.html" class="nav-link text-base">Products</a>
+          <button onclick="openContactModal()" class="btn-primary bg-jirdath-green text-mist-white px-8 py-3 rounded-lg font-semibold shadow-md">
+            Contact Us
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden">
+          <button id="mobile-menu-btn" class="text-charcoal p-2 rounded-lg hover:bg-jirdath-green/10 transition-all">
+            <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="mobile-menu">
+        <div class="flex flex-col space-y-4">
+          <a href="#home" class="text-charcoal hover:text-spice-orange transition-colors font-medium py-3 px-4 rounded-lg hover:bg-jirdath-green/5">Home</a>
+          <a href="#about" class="text-charcoal hover:text-spice-orange transition-colors font-medium py-3 px-4 rounded-lg hover:bg-jirdath-green/5">About</a>
+          <a href="product.html" class="text-charcoal hover:text-spice-orange transition-colors font-medium py-3 px-4 rounded-lg hover:bg-jirdath-green/5">Products</a>
+          <button onclick="openContactModal()" class="bg-jirdath-green text-mist-white px-6 py-3 rounded-lg font-semibold transition-all w-full">
+            Contact Us
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- JOURNEY POPUP MODAL (Shows on page load) -->
+  <div id="journeyPopup" class="journey-popup">
+    <div class="journey-content">
+      <button onclick="closeJourneyPopup()" class="absolute top-6 right-6 z-50 text-earth-brown hover:text-spice-orange text-3xl font-bold transition-colors leading-none">&times;</button>
+      
+      <div class="relative z-10 p-10">
+        <div class="text-center mb-8">
+          <div class="inline-block mb-4">
+            <div class="w-20 h-20 bg-gradient-to-br from-jirdath-green to-spice-orange rounded-full flex items-center justify-center shadow-2xl leaf-icon">
+              <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+          </div>
+          
+          <h2 class="text-4xl font-bold font-playfair_display text-jirdath-green mb-3">
+            Start Your Healthy Journey
+          </h2>
+          <p class="text-lg text-earth-brown font-lora mb-2">With <span class="text-spice-orange font-bold">Jirdath Organic</span></p>
+          <p class="text-sm text-earth-brown/70">Pure • Natural • Farm Fresh Spices</p>
+        </div>
+
+        <form id="journeyForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="space-y-5">
+          
+          <div>
+            <label for="journey-name" class="block text-earth-brown font-semibold mb-2 text-sm">Your Name *</label>
+            <input 
+              type="text" 
+              id="journey-name" 
+              name="name" 
+              required 
+              class="custom-input w-full px-4 py-3 border-2 border-earth-brown/20 rounded-xl focus:border-jirdath-green focus:outline-none transition-all bg-white"
+              placeholder="Enter your full name"
+            >
+          </div>
+
+          <div>
+            <label for="journey-location" class="block text-earth-brown font-semibold mb-2 text-sm">Your Location *</label>
+            <input 
+              type="text" 
+              id="journey-location" 
+              name="location" 
+              required 
+              class="custom-input w-full px-4 py-3 border-2 border-earth-brown/20 rounded-xl focus:border-jirdath-green focus:outline-none transition-all bg-white"
+              placeholder="City, State"
+            >
+          </div>
+
+          <div>
+            <label for="journey-contact" class="block text-earth-brown font-semibold mb-2 text-sm">Contact Number *</label>
+            <input 
+              type="tel" 
+              id="journey-contact" 
+              name="contact" 
+              required 
+              pattern="[0-9]{10}"
+              class="custom-input w-full px-4 py-3 border-2 border-earth-brown/20 rounded-xl focus:border-jirdath-green focus:outline-none transition-all bg-white"
+              placeholder="10-digit mobile number"
+            >
+          </div>
+
+          <div class="pt-4">
+            <button 
+              type="submit" 
+              class="btn-primary w-full bg-gradient-to-r from-jirdath-green to-spice-orange text-white px-6 py-4 rounded-xl font-bold text-lg shadow-lg"
+            >
+              🌿 Start My Healthy Journey
+            </button>
+          </div>
+
+          <p class="text-center text-xs text-earth-brown/60 mt-3">
+            Get exclusive offers & updates on pure organic spices
+          </p>
+        </form>
+
+        <div id="journeyFormStatus" class="mt-4 text-center hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT FORM POPUP MODAL -->
+  <div id="contactModal" class="modal">
+    <div class="modal-content">
+      <div class="bg-gradient-to-r from-jirdath-green to-earth-brown text-mist-white p-8 relative">
+        <button onclick="closeContactModal()" class="absolute top-4 right-4 text-mist-white hover:text-spice-orange text-3xl font-bold transition-colors leading-none">&times;</button>
+        <h2 class="text-3xl font-bold font-playfair_display mb-2">Get In Touch</h2>
+        <p class="text-mist-white/90 text-base">We'd love to hear from you!</p>
+      </div>
+      
+      <div class="p-8">
+        <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="space-y-5">
+          
+          <div>
+            <label for="name" class="block text-earth-brown font-semibold mb-2 text-sm">Full Name *</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              required 
+              class="custom-input w-full px-4 py-3 border-2 border-earth-brown/20 rounded-xl focus:border-jirdath-green focus:outline-none transition-all bg-white"
+              placeholder="Enter your name"
+            >
+          </div>
+
+          <div>
+            <label for="email" class="block text-earth-brown font-semibold mb-2 text-sm">Email Address *</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              required 
+              class="custom-input w-full px-4 py-3 border-2 border-earth-brown/20 rounded-xl focus:border-jirdath-green focus:outline-none transition-all bg-white"
+              placeholder="your@email.com"
+            >
+          </div>
+
+          <div>
+            <label for="phone" class="block text-earth-brown font-semibold mb-2 text-sm">Phone Number</label>
+            <input 
+              type="tel" 
+              id="phone" 
+              name="phone" 
+              class="custom-input w-full px-4 py-3 border-2 border-earth-brown/20 rounded-xl focus:border-jirdath-green focus:outline-none transition-all bg-white"
+              placeholder="+91 98765 43210"
+            >
+          </div>
+
+          <div>
+            <label for="message" class="block text-earth-brown font-semibold mb-2 text-sm">Message *</label>
+            <textarea 
+              id="message" 
+              name="message" 
+              required 
+              rows="4" 
+              class="custom-input w-full px-4 py-3 border-2 border-earth-brown/20 rounded-xl focus:border-jirdath-green focus:outline-none transition-all resize-none bg-white"
+              placeholder="Tell us what you're interested in..."
+            ></textarea>
+          </div>
+
+          <div class="flex gap-3 pt-2">
+            <button 
+              type="submit" 
+              class="btn-primary flex-1 bg-jirdath-green text-mist-white px-6 py-3.5 rounded-xl font-semibold shadow-lg"
+            >
+              Send Message
+            </button>
+            <button 
+              type="button" 
+              onclick="closeContactModal()" 
+              class="px-6 py-3.5 border-2 border-earth-brown/30 text-earth-brown rounded-xl font-semibold hover:bg-earth-brown/10 transition-all"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+
+        <div id="contactFormStatus" class="mt-4 text-center hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="home" class="pt-20">
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img src="jirdhat-bg.jpg" alt="Pure Assam organic spices" class="h-full w-full object-cover" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="relative z-10 text-center max-w-5xl mx-auto px-4 py-20 fade-in-up">
+        <h1 class="text-5xl md:text-7xl font-bold font-playfair_display text-white mb-6 leading-tight">
+          Pure Assam <span class="text-spice-orange">Spices</span><br/>
+          You Can Trust
+        </h1>
+        
+        <p class="text-white text-xl md:text-2xl max-w-3xl mx-auto mb-10 font-lora leading-relaxed">
+          Direct From Farmers — Experience real aroma, real potency, and real purity with our farm-fresh organic spices grown in the hills of Assam.
+        </p>
+        
+        <div class="flex flex-col md:flex-row gap-5 justify-center items-center">
+          <button onclick="window.location.href='product.html'" class="btn-primary bg-spice-orange text-white px-10 py-4 rounded-lg font-bold text-lg shadow-xl">
+            Shop the Pure Spice Box
+          </button>
+          <button onclick="downloadPDF()" class="bg-white/10 backdrop-blur-sm text-white px-10 py-4 rounded-lg font-bold text-lg border-2 border-white hover:bg-white/20 transition-all">
+            Download Free Guide
+          </button>
+        </div>
+      </div>
+
+      <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-mist-white to-transparent z-10"></div>
+    </section>
+
+    <!-- PERFECT FOR YOU SECTION -->
+    <section class="py-20 bg-mist-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-16 fade-in-up">
+          <h2 class="text-4xl md:text-5xl font-bold font-playfair_display text-charcoal mb-4">
+            Perfect For You If You Want…
+          </h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+          <ul class="space-y-5 mb-16">
+            <li class="flex items-start gap-4 text-lg">
+              <span class="text-spice-orange text-3xl mt-1">✓</span>
+              <span class="text-charcoal">100% pure, unadulterated <span class="text-spice-orange font-semibold">spices</span> for your family</span>
+            </li>
+            <li class="flex items-start gap-4 text-lg">
+              <span class="text-spice-orange text-3xl mt-1">✓</span>
+              <span class="text-charcoal">Chemical-free ingredients that support health</span>
+            </li>
+            <li class="flex items-start gap-4 text-lg">
+              <span class="text-spice-orange text-3xl mt-1">✓</span>
+              <span class="text-charcoal">Authentic farm-direct produce you can trust</span>
+            </li>
+            <li class="flex items-start gap-4 text-lg">
+              <span class="text-spice-orange text-3xl mt-1">✓</span>
+              <span class="text-charcoal">Rich aroma & flavour in your daily cooking</span>
+            </li>
+            <li class="flex items-start gap-4 text-lg">
+              <span class="text-spice-orange text-3xl mt-1">✓</span>
+              <span class="text-charcoal">A reliable source of genuine Assam-grown <span class="text-spice-orange font-semibold">spices</span></span>
+            </li>
+          </ul>
+
+          <!-- IDEAL FOR BOXES WITH SMOOTH SCALE HOVER -->
+          <div class="mt-16">
+            <h3 class="text-3xl font-bold text-earth-brown text-center mb-10 font-lora">
+              Ideal for:
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+              
+              <!-- Card 1 -->
+              <div class="ideal-card p-6 rounded-2xl border-2 border-earth-brown/10 shadow-md">
+                <div class="flex flex-col items-center gap-4">
+                  <div class="icon-circle bg-jirdath-green/10 w-16 h-16 rounded-full flex items-center justify-center">
+                    <svg class="w-8 h-8 text-jirdath-green" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/>
+                    </svg>
+                  </div>
+                  <span class="text-sm font-semibold text-center text-charcoal">Homemakers</span>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="ideal-card p-6 rounded-2xl border-2 border-earth-brown/10 shadow-md">
+                <div class="flex flex-col items-center gap-4">
+                  <div class="icon-circle bg-jirdath-green/10 w-16 h-16 rounded-full flex items-center justify-center">
+                    <svg class="w-8 h-8 text-jirdath-green" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                    </svg>
+                  </div>
+                  <span class="text-sm font-semibold text-center text-charcoal">Health-conscious families</span>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="ideal-card p-6 rounded-2xl border-2 border-earth-brown/10 shadow-md">
+                <div class="flex flex-col items-center gap-4">
+                  <div class="icon-circle bg-jirdath-green/10 w-16 h-16 rounded-full flex items-center justify-center">
+                    <svg class="w-8 h-8 text-jirdath-green" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"/>
+                    </svg>
+                  </div>
+                  <span class="text-sm font-semibold text-center text-charcoal">Ayurveda & wellness</span>
+                </div>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="ideal-card p-6 rounded-2xl border-2 border-earth-brown/10 shadow-md">
+                <div class="flex flex-col items-center gap-4">
+                  <div class="icon-circle bg-jirdath-green/10 w-16 h-16 rounded-full flex items-center justify-center">
+                    <svg class="w-8 h-8 text-jirdath-green" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z"/>
+                    </svg>
+                  </div>
+                  <span class="text-sm font-semibold text-center text-charcoal">Fitness enthusiasts</span>
+                </div>
+              </div>
+
+              <!-- Card 5 -->
+              <div class="ideal-card p-6 rounded-2xl border-2 border-earth-brown/10 shadow-md">
+                <div class="flex flex-col items-center gap-4">
+                  <div class="icon-circle bg-jirdath-green/10 w-16 h-16 rounded-full flex items-center justify-center">
+                    <svg class="w-8 h-8 text-jirdath-green" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
+                    </svg>
+                  </div>
+                  <span class="text-sm font-semibold text-center text-charcoal">Food lovers</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT MAKES SPECIAL SECTION -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-16 fade-in-up">
+          <h2 class="text-4xl md:text-5xl font-bold font-playfair_display text-charcoal mb-4">
+            What Makes <span class="text-jirdath-green">Jirdath</span> <span class="text-jirdath-green">Organic</span> Special?
+          </h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="feature-card p-8 rounded-2xl border-2 border-jirdath-green/20 shadow-md">
+            <div class="flex items-start gap-4 mb-4">
+              <span class="text-spice-orange text-3xl">✔</span>
+              <h3 class="text-xl font-bold text-earth-brown font-lora">Stronger Aroma & Flavour</h3>
+            </div>
+            <p class="text-charcoal leading-relaxed">Our spices have higher natural oils → deeper taste + richer colour.</p>
+          </div>
+
+          <div class="feature-card p-8 rounded-2xl border-2 border-jirdath-green/20 shadow-md">
+            <div class="flex items-start gap-4 mb-4">
+              <span class="text-spice-orange text-3xl">✔</span>
+              <h3 class="text-xl font-bold text-earth-brown font-lora">100% Chemical-Free</h3>
+            </div>
+            <p class="text-charcoal leading-relaxed">No colours, preservatives, or artificial enhancements.</p>
+          </div>
+
+          <div class="feature-card p-8 rounded-2xl border-2 border-jirdath-green/20 shadow-md">
+            <div class="flex items-start gap-4 mb-4">
+              <span class="text-spice-orange text-3xl">✔</span>
+              <h3 class="text-xl font-bold text-earth-brown font-lora">Farm-Direct Harvests</h3>
+            </div>
+            <p class="text-charcoal leading-relaxed">Straight from Diphu farmers — fresh, seasonal, trustworthy.</p>
+          </div>
+
+          <div class="feature-card p-8 rounded-2xl border-2 border-jirdath-green/20 shadow-md">
+            <div class="flex items-start gap-4 mb-4">
+              <span class="text-spice-orange text-3xl">✔</span>
+              <h3 class="text-xl font-bold text-earth-brown font-lora">Better Digestion & Immunity</h3>
+            </div>
+            <p class="text-charcoal leading-relaxed">Pure spices improve gut health, reduce inflammation.</p>
+          </div>
+
+          <div class="feature-card p-8 rounded-2xl border-2 border-jirdath-green/20 shadow-md">
+            <div class="flex items-start gap-4 mb-4">
+              <span class="text-spice-orange text-3xl">✔</span>
+              <h3 class="text-xl font-bold text-earth-brown font-lora">Real Transparency</h3>
+            </div>
+            <p class="text-charcoal leading-relaxed">You know exactly where your spices come from.</p>
+          </div>
+
+          <div class="feature-card p-8 rounded-2xl border-2 border-jirdath-green/20 shadow-md">
+            <div class="flex items-start gap-4 mb-4">
+              <span class="text-spice-orange text-3xl">✔</span>
+              <h3 class="text-xl font-bold text-earth-brown font-lora">Small-Batch Quality</h3>
+            </div>
+            <p class="text-charcoal leading-relaxed">Handpicked, sun-dried, and packed with care.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY USE OUR PRODUCT -->
+    <section class="py-20 bg-mist-white">
+      <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-4xl md:text-5xl font-bold font-playfair_display text-center text-charcoal mb-4">
+          Why Use Our Product?
+        </h2>
+        <div class="section-divider"></div>
+
+        <div class="grid md:grid-cols-2 gap-12 mt-16">
+          <div class="bg-red-50 border-l-4 border-red-600 p-8 rounded-xl shadow-lg">
+            <div class="flex items-center gap-4 mb-6">
+              <span class="text-4xl">⚠️</span>
+              <h3 class="text-3xl font-bold text-red-700 font-lora">The Problem Today</h3>
+            </div>
+            <p class="text-lg text-earth-brown mb-4">Most supermarket spices are:</p>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3 text-lg">
+                <span class="text-red-600 font-bold">–</span>
+                <span>Mixed with fillers</span>
+              </li>
+              <li class="flex items-start gap-3 text-lg">
+                <span class="text-red-600 font-bold">–</span>
+                <span>Chemically coloured</span>
+              </li>
+              <li class="flex items-start gap-3 text-lg">
+                <span class="text-red-600 font-bold">–</span>
+                <span>Old & low in aroma</span>
+              </li>
+              <li class="flex items-start gap-3 text-lg">
+                <span class="text-red-600 font-bold">–</span>
+                <span>Fake 'organic' labels</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-gradient-to-br from-jirdath-green to-green-700 text-white p-8 rounded-xl shadow-2xl">
+            <div class="flex items-center gap-4 mb-6">
+              <span class="text-4xl">✨</span>
+              <h3 class="text-3xl font-bold font-lora">Jirdath Organic Solution</h3>
+            </div>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3 text-lg">
+                <span class="text-spice-orange font-bold text-xl">✓</span>
+                <span>Naturally dried, nutrient-rich</span>
+              </li>
+              <li class="flex items-start gap-3 text-lg">
+                <span class="text-spice-orange font-bold text-xl">✓</span>
+                <span>Stronger aroma & flavour</span>
+              </li>
+              <li class="flex items-start gap-3 text-lg">
+                <span class="text-spice-orange font-bold text-xl">✓</span>
+                <span>100% farm-direct sourcing</span>
+              </li>
+              <li class="flex items-start gap-3 text-lg">
+                <span class="text-spice-orange font-bold text-xl">✓</span>
+                <span>Zero adulteration</span>
+              </li>
+              <li class="flex items-start gap-3 text-lg">
+                <span class="text-spice-orange font-bold text-xl">✓</span>
+                <span>Backed by purity tests</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 bg-white">
+      <div class="max-w-5xl mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl md:text-5xl font-bold font-playfair_display text-charcoal mb-4">
+            About <span class="text-jirdath-green">Jirdath</span> <span class="text-jirdath-green">Organic</span>
+          </h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="space-y-6 text-lg leading-relaxed text-charcoal">
+          <p>
+            We started <span class="text-jirdath-green font-semibold">Jirdath Organic</span> with one simple mission:
+            <strong> to bring real purity back into your kitchen while supporting genuine farmers of Assam.</strong>
+          </p>
+          <p>
+            Our spices are grown on small family-owned farms in the hills of Diphu. Every batch is hand-harvested, sun-dried, and packed with care.
+          </p>
+          <p class="text-spice-orange font-medium text-xl text-center py-4">
+            No factory processing. No artificial colours. No shortcuts.
+          </p>
+          <p class="text-2xl italic text-center py-8 font-lora text-earth-brown border-t border-b border-earth-brown/20">
+            "This is food the way nature intended — clean, honest, and truly organic."
+          </p>
+        </div>
+
+        <div class="mt-12 bg-jirdath-green/5 p-8 rounded-2xl border-l-4 border-jirdath-green">
+          <h3 class="text-2xl font-bold mb-4 text-earth-brown font-lora">About the Founder</h3>
+          <blockquote class="text-lg italic text-charcoal leading-relaxed">
+            "I've seen how farmers struggle despite producing the best quality spices. I created Jirdath Organic to empower them and give families like yours access to real, trustworthy food."
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-20 bg-gradient-to-br from-jirdath-green to-earth-brown text-white">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <h2 class="text-4xl md:text-5xl font-bold font-playfair_display mb-6">
+          Ready to Experience Pure Assam Spices?
+        </h2>
+        <p class="text-xl mb-10 font-lora opacity-90">
+          Join thousands of families who trust Jirdath Organic
+        </p>
+        <div class="flex flex-col md:flex-row gap-5 justify-center">
+          <button onclick="window.location.href='product.html'" class="btn-primary bg-spice-orange text-white px-12 py-4 rounded-lg font-bold text-lg shadow-xl">
+            Shop Now
+          </button>
+          <button onclick="openContactModal()" class="bg-white text-jirdath-green px-12 py-4 rounded-lg font-bold text-lg shadow-xl hover:bg-mist-white transition-all">
+            Contact Us
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoal text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <div class="mb-6">
+        <h3 class="text-3xl font-bold font-playfair_display mb-2">
+          <span class="text-jirdath-green">Jirdath</span> <span class="text-spice-orange">Organic</span>
+        </h3>
+        <p class="text-white/70">Pure Assam Spices • Farm to Table</p>
+      </div>
+      <div class="flex justify-center gap-6 mb-6">
+        <a href="#home" class="hover:text-spice-orange transition-colors">Home</a>
+        <a href="#about" class="hover:text-spice-orange transition-colors">About</a>
+        <a href="product.html" class="hover:text-spice-orange transition-colors">Products</a>
+        <a href="#" onclick="openContactModal(); return false;" class="hover:text-spice-orange transition-colors">Contact</a>
+      </div>
+      <p class="text-white/50 text-sm">
+        © 2025 Jirdath Organic. All rights reserved. | Made with ❤️ in Assam
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Show Journey Popup on page load (after 2 seconds)
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        openJourneyPopup();
+      }, 2000);
+    });
+
+    // Journey Popup Functions
+    function openJourneyPopup() {
+      document.getElementById('journeyPopup').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeJourneyPopup() {
+      document.getElementById('journeyPopup').classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Contact Modal Functions
+    function openContactModal() {
+      document.getElementById('contactModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeContactModal() {
+      document.getElementById('contactModal').classList.remove('active');
+      document.body.style.overflow = 'auto';
+      document.getElementById('contactForm').reset();
+      document.getElementById('contactFormStatus').classList.add('hidden');
+    }
+
+    // Close modals when clicking outside
+    window.onclick = function(event) {
+      const journeyPopup = document.getElementById('journeyPopup');
+      const contactModal = document.getElementById('contactModal');
+      
+      if (event.target === journeyPopup) {
+        closeJourneyPopup();
+      }
+      if (event.target === contactModal) {
+        closeContactModal();
+      }
+    }
+
+    // Journey Form Submission
+    document.getElementById('journeyForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const formStatus = document.getElementById('journeyFormStatus');
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.innerHTML;
+      
+      submitBtn.innerHTML = 'Submitting...';
+      submitBtn.disabled = true;
+      
+      try {
+        const response = await fetch(this.action, {
+          method: 'POST',
+          body: new FormData(this),
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+        
+        if (response.ok) {
+          formStatus.innerHTML = '<div class="success-message bg-jirdath-green text-white p-4 rounded-xl"><p class="font-bold text-lg">🎉 Welcome to Your Healthy Journey!</p><p class="text-sm mt-1">We\'ll reach out to you soon with exclusive offers.</p></div>';
+          formStatus.classList.remove('hidden');
+          this.reset();
+          
+          setTimeout(() => {
+            closeJourneyPopup();
+          }, 3000);
+        } else {
+          throw new Error('Form submission failed');
+        }
+      } catch (error) {
+        formStatus.innerHTML = '<p class="text-red-600 font-semibold bg-red-50 p-3 rounded-lg">✗ Something went wrong. Please try again.</p>';
+        formStatus.classList.remove('hidden');
+      } finally {
+        submitBtn.innerHTML = originalBtnText;
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Contact Form Submission
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const formStatus = document.getElementById('contactFormStatus');
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.innerHTML;
+      
+      submitBtn.innerHTML = 'Sending...';
+      submitBtn.disabled = true;
+      
+      try {
+        const response = await fetch(this.action, {
+          method: 'POST',
+          body: new FormData(this),
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+        
+        if (response.ok) {
+          formStatus.innerHTML = '<p class="text-jirdath-green font-semibold text-lg">✓ Message sent successfully!</p>';
+          formStatus.classList.remove('hidden');
+          this.reset();
+          
+          setTimeout(() => {
+            closeContactModal();
+          }, 2000);
+        } else {
+          throw new Error('Form submission failed');
+        }
+      } catch (error) {
+        formStatus.innerHTML = '<p class="text-red-600 font-semibold text-lg">✗ Oops! Please try again.</p>';
+        formStatus.classList.remove('hidden');
+      } finally {
+        submitBtn.innerHTML = originalBtnText;
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+      document.getElementById('mobile-menu').classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', function() {
+        document.getElementById('mobile-menu').classList.remove('active');
+      });
+    });
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('navbar-scrolled');
+      } else {
+        navbar.classList.remove('navbar-scrolled');
+      }
+    });
+
+    // PDF Download Function
+    function downloadPDF() {
+      const pdfContent = `
+═══════════════════════════════════════════════════════
+        FAKE VS PURE SPICES IDENTIFICATION GUIDE
+                By Jirdath Organic
+═══════════════════════════════════════════════════════
+
+📍 HOW TO IDENTIFY PURE SPICES AT HOME
+
+1. TURMERIC (Haldi)
+   ✓ Pure: Deep yellow-orange, slightly rough, earthy smell
+   ✗ Fake: Bright artificial yellow, too smooth
+   Test: Add to water - pure settles at bottom
+
+2. CHILLI POWDER
+   ✓ Pure: Natural red with slight color variations
+   ✗ Fake: Uniform bright red, artificial colors
+   Test: Rub on paper - fake leaves bright stain
+
+3. GINGER POWDER
+   ✓ Pure: Strong aroma, fibrous texture
+   ✗ Fake: Weak smell, too smooth
+
+4. CORIANDER POWDER
+   ✓ Pure: Aromatic, greenish-brown, coarse
+   ✗ Fake: Less aroma, too fine
+
+═══════════════════════════════════════════════════════
+🧪 SIMPLE PURITY TESTS
+═══════════════════════════════════════════════════════
+
+→ Water Test: Pure spices don't dissolve completely
+→ Smell Test: Strong, natural aroma
+→ Visual Test: Natural color variations
+→ Touch Test: Coarse texture indicates quality
+
+═══════════════════════════════════════════════════════
+✨ WHY CHOOSE JIRDATH ORGANIC?
+═══════════════════════════════════════════════════════
+
+✓ 100% Chemical-Free
+✓ Direct from Assam Farms
+✓ Lab-Tested Purity
+✓ Traditional Sun-Drying
+✓ No Artificial Colors
+✓ Small-Batch Processing
+
+Start your healthy journey today!
+Visit: www.jirdathorganic.com
+
+═══════════════════════════════════════════════════════
+      `;
+      
+      const blob = new Blob([pdfContent], { type: 'text/plain' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Jirdath-Organic-Purity-Guide.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+      
+      alert('✓ Your Purity Guide is downloading!\n\nLearn how to identify pure spices at home.');
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Escape key closes modals
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeJourneyPopup();
+        closeContactModal();
+      }
+    });
+  </script>
+
+</body>
+</html>
