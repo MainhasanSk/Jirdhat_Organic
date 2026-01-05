@@ -106,6 +106,255 @@
     .mobile-menu.active {
       transform: translateX(0);
     }
+
+ /* Popup Modal Styles */
+.popup-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 9998;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.popup-overlay.active {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-modal {
+  background: white;
+  border-radius: 16px;
+  padding: 40px 32px;
+  max-width: 480px;
+  width: 90%;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.4s ease-out;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.popup-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: #6B4F2A;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.popup-close:hover {
+  background: #f4f4f1;
+  color: #3A5F3D;
+  transform: rotate(90deg);
+}
+
+.popup-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.popup-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: #3A5F3D;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.popup-header p {
+  font-size: 16px;
+  color: #6B4F2A;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.popup-form-group {
+  margin-bottom: 20px;
+}
+
+.popup-form-group label {
+  display: block;
+  font-weight: 600;
+  color: #1C1C1C;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.popup-form-group label .required {
+  color: #D9772B;
+  margin-left: 4px;
+}
+
+.popup-form-group label .optional {
+  color: #6B4F2A;
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.popup-form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e3e3e3;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.popup-form-group input:focus {
+  outline: none;
+  border-color: #3A5F3D;
+  box-shadow: 0 0 0 3px rgba(58, 95, 61, 0.1);
+}
+
+.popup-form-group input.error {
+  border-color: #D9772B;
+}
+
+.popup-error-message {
+  color: #D9772B;
+  font-size: 13px;
+  margin-top: 4px;
+  display: none;
+}
+
+.popup-error-message.show {
+  display: block;
+}
+
+.popup-submit-btn {
+  width: 100%;
+  background: #3A5F3D;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+  margin-top: 8px;
+}
+
+.popup-submit-btn:hover {
+  background: #2d4a30;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(58, 95, 61, 0.3);
+}
+
+.popup-submit-btn:active {
+  transform: translateY(0);
+}
+
+/* WhatsApp Floating Button */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #25D366;
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+  cursor: pointer;
+  z-index: 9999;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-float svg {
+  width: 32px;
+  height: 32px;
+  fill: white;
+}
+
+.whatsapp-tooltip {
+  position: absolute;
+  right: 70px;
+  background: white;
+  color: #1C1C1C;
+  padding: 8px 16px;
+  border-radius: 8px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.whatsapp-float:hover .whatsapp-tooltip {
+  opacity: 1;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 640px) {
+  .popup-modal {
+    padding: 32px 24px;
+  }
+  
+  .popup-header h2 {
+    font-size: 26px;
+  }
+  
+  .whatsapp-float {
+    width: 56px;
+    height: 56px;
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .whatsapp-tooltip {
+    display: none;
+  }
+}
+
   </style>
 </head>
 
@@ -1134,5 +1383,262 @@ function downloadPDF() {
     //   alert('Thank you! Your guide is downloading now.');
     // }
   </script>
+<!-- Welcome Popup Modal -->
+<div id="popupOverlay" class="popup-overlay">
+  <div class="popup-modal">
+    <button class="popup-close" onclick="closePopup()">&times;</button>
+    
+    <div class="popup-header">
+      <h2>Join <span style="color: #3A5F3D;">Jirdath</span> <span style="color: #3A5F3D;">Organic</span></h2>
+      <p>Get updates on pure organic products, offers & wellness tips.</p>
+    </div>
+    
+    <form id="popupForm" onsubmit="handlePopupSubmit(event)">
+      <div class="popup-form-group">
+        <label for="userName">
+          Full Name<span class="required">*</span>
+        </label>
+        <input 
+          type="text" 
+          id="userName" 
+          name="name" 
+          placeholder="Enter your full name"
+          required
+        />
+        <div class="popup-error-message" id="nameError">Please enter your name</div>
+      </div>
+      
+      <div class="popup-form-group">
+        <label for="userEmail">
+          Email Address<span class="required">*</span>
+        </label>
+        <input 
+          type="email" 
+          id="userEmail" 
+          name="email" 
+          placeholder="your@email.com"
+          required
+        />
+        <div class="popup-error-message" id="emailError">Please enter a valid email</div>
+      </div>
+      
+      <div class="popup-form-group">
+        <label for="userMobile">
+          Phone Number <span class="optional">(optional but recommended)</span>
+        </label>
+        <input 
+          type="tel" 
+          id="userMobile" 
+          name="mobile" 
+          placeholder="+91 98765 43210"
+          pattern="[0-9+\s-]*"
+        />
+      </div>
+      
+      <button type="submit" class="popup-submit-btn">
+        Get Started
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/?text=Hi%20Jirdath%20Organic,%20I%20need%20help!" 
+   class="whatsapp-float" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   aria-label="Chat on WhatsApp">
+  <span class="whatsapp-tooltip">Need help? Chat with us</span>
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16 0C7.163 0 0 7.163 0 16c0 2.825.738 5.482 2.028 7.784L.125 30.477l7.028-1.84A15.925 15.925 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm8.065 22.628c-.362.975-1.8 1.784-2.947 2.018-.787.16-1.815.288-5.28-.956-4.418-1.587-7.278-5.862-7.5-6.134-.213-.272-1.75-2.272-1.75-4.34 0-2.069 1.1-3.088 1.5-3.513.4-.425.875-.531 1.169-.531.294 0 .588.006.844.016.275.013.644-.103.997.76.362.88 1.238 3.028 1.35 3.25.112.222.187.481.038.753-.15.272-.225.444-.45.684-.225.24-.472.538-.675.722-.225.206-.459.431-.197.85.262.418 1.169 1.931 2.512 3.125 1.725 1.537 3.178 2.018 3.628 2.244.45.225.712.188.975-.113.262-.3 1.125-1.31 1.425-1.762.3-.45.6-.375.994-.225.394.15 2.494 1.175 2.922 1.388.428.213.713.319.813.5.1.181.1 1.044-.262 2.019z"/>
+  </svg>
+</a>
+
+<script>
+  // Check if user has already seen the popup
+  function hasSeenPopup() {
+    return localStorage.getItem('jirdath_popup_seen') === 'true';
+  }
+  
+  // Mark popup as seen
+  function markPopupAsSeen() {
+    localStorage.setItem('jirdath_popup_seen', 'true');
+  }
+  
+  // Show popup on page load (after 2 seconds delay)
+  window.addEventListener('load', function() {
+    if (!hasSeenPopup()) {
+      setTimeout(function() {
+        openPopup();
+      }, 2000); // Show after 2 seconds
+    }
+  });
+  
+  // Open popup function
+  function openPopup() {
+    document.getElementById('popupOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  
+  // Close popup function
+  function closePopup() {
+    document.getElementById('popupOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+    markPopupAsSeen();
+    
+    // Reset form
+    setTimeout(() => {
+      document.getElementById('popupForm').reset();
+      document.querySelectorAll('.popup-error-message').forEach(el => el.classList.remove('show'));
+      document.querySelectorAll('.popup-form-group input').forEach(el => el.classList.remove('error'));
+    }, 300);
+  }
+  
+  // Close popup when clicking outside
+  document.getElementById('popupOverlay').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closePopup();
+    }
+  });
+  
+  // Handle form submission
+  function handlePopupSubmit(e) {
+    e.preventDefault();
+    
+    // Get form values
+    const name = document.getElementById('userName').value.trim();
+    const email = document.getElementById('userEmail').value.trim();
+    const mobile = document.getElementById('userMobile').value.trim();
+    
+    // Validation
+    let isValid = true;
+    
+    if (!name) {
+      document.getElementById('userName').classList.add('error');
+      document.getElementById('nameError').classList.add('show');
+      isValid = false;
+    } else {
+      document.getElementById('userName').classList.remove('error');
+      document.getElementById('nameError').classList.remove('show');
+    }
+    
+    if (!email || !isValidEmail(email)) {
+      document.getElementById('userEmail').classList.add('error');
+      document.getElementById('emailError').classList.add('show');
+      isValid = false;
+    } else {
+      document.getElementById('userEmail').classList.remove('error');
+      document.getElementById('emailError').classList.remove('show');
+    }
+    
+    if (!isValid) {
+      return;
+    }
+    
+    // Log data (integrate with Kit/ConvertKit API here)
+    console.log('Lead Data:', { name, email, mobile });
+    
+    // TODO: Send data to Kit (ConvertKit)
+    // Example API call:
+    /*
+    fetch('YOUR_KIT_API_ENDPOINT', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        email: email,
+        first_name: name,
+        fields: {
+          phone: mobile
+        }
+      })
+    })
+    .then(response => response.json())
+    .then(data => {
+      console.log('Success:', data);
+    })
+    .catch((error) => {
+      console.error('Error:', error);
+    });
+    */
+    
+    // Mark popup as seen
+    markPopupAsSeen();
+    
+    // Close popup
+    closePopup();
+    
+    // Optional: Redirect to specific page after submission
+    // Uncomment one of these based on your preference:
+    
+    // Option 1: Stay on current page (do nothing)
+    
+    // Option 2: Redirect to products page
+    // setTimeout(() => {
+    //   window.location.href = 'product.html';
+    // }, 500);
+    
+    // Option 3: Redirect to homepage
+    // setTimeout(() => {
+    //   window.location.href = 'index.html';
+    // }, 500);
+    
+    // Option 4: Show a thank you message (you can add this)
+    alert('Thank you for joining Jirdath Organic! 🌿');
+  }
+  
+  // Email validation
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+  
+  // Keep original downloadPDF function for the guide button
+  function downloadPDF() {
+    const link = document.createElement('a');
+    link.href = 'fakevspure.pdf';
+    link.download = 'Jirdath-Fake-vs-Pure-Spices-Guide.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+</script>
+
+
+ <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
+<form action="https://app.kit.com/forms/8893906/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="8893906" data-uid="2d2808eb13" data-format="modal" data-version="5" data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;redirect&quot;,&quot;success_message&quot;:&quot;Success! Now check your email to confirm your subscription.&quot;,&quot;redirect_url&quot;:&quot;https://www.jirdathorganic.com/&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:2,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:false,&quot;url&quot;:&quot;https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15}},&quot;version&quot;:&quot;5&quot;}" min-width="400 500 600 700 800" style="background-color: rgb(255, 255, 255); border-radius: 12px;">
+  <div data-style="full">
+    <div data-element="column" class="formkit-background" style="background: linear-gradient(135deg, #3A5F3D 0%, #2d4a30 100%);"></div>
+    <div data-element="column" class="formkit-column">
+      <div class="formkit-header" data-element="header" style="color: #3A5F3D; font-size: 32px; font-weight: 700; font-family: 'Playfair Display', serif;">
+        <h2>Join Jirdath Organic</h2>
+        <p style="font-size: 16px; color: #6B4F2A; font-weight: 400; margin-top: 8px; font-family: 'Poppins', sans-serif;">Get updates on pure organic products, offers & wellness tips.</p>
+      </div>
+      <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
+      <div data-element="fields" class="seva-fields formkit-fields">
+        <!-- Full Name -->
+        <div class="formkit-field">
+          <input class="formkit-input" aria-label="Full Name" name="fields[first_name]" required="" placeholder="Full Name" type="text" style="color: #1C1C1C; border-color: #e3e3e3; font-weight: 400; border-radius: 8px;">
+        </div>
+        <!-- Email Address -->
+        <div class="formkit-field">
+          <input class="formkit-input" name="email_address" aria-label="Email Address" placeholder="Email Address" required="" type="email" style="color: #1C1C1C; border-color: #e3e3e3; font-weight: 400; border-radius: 8px;">
+        </div>
+        <!-- Phone Number (Optional but recommended) -->
+        <div class="formkit-field">
+          <input class="formkit-input" aria-label="Phone Number" name="fields[phone_number]" placeholder="Phone Number (optional but recommended)" type="tel" style="color: #1C1C1C; border-color: #e3e3e3; font-weight: 400; border-radius: 8px;">
+        </div>
+        <!-- Submit Button -->
+        <button data-element="submit" class="formkit-submit formkit-submit" style="color: rgb(255, 255, 255); background-color: #3A5F3D; border-radius: 8px; font-weight: 600; font-family: 'Poppins', sans-serif;">
+          <div class="formkit-spinner"><div></div><div></div><div></div></div>
+          <span class="">Get Started</span>
+        </button>
+      </div>
+      <div class="formkit-disclaimer" data-element="disclaimer" style="color: rgb(139, 139, 139); font-size: 13px;">We respect your privacy. Unsubscribe at anytime.</div>
+    </div>
+  </div>
+  <style>.formkit-form[data-uid="2d2808eb13"] *{box-sizing:border-box;}.formkit-form[data-uid="2d2808eb13"]{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}.formkit-form[data-uid="2d2808eb13"] legend{border:none;font-size:inherit;margin-bottom:10px;padding:0;position:relative;display:table;}.formkit-form[data-uid="2d2808eb13"] fieldset{border:0;padding:0.01em 0 0 0;margin:0;min-width:0;}.formkit-form[data-uid="2d2808eb13"] body:not(:-moz-handler-blocked) fieldset{display:table-cell;}.formkit-form[data-uid="2d2808eb13"] h1,.formkit-form[data-uid="2d2808eb13"] h2,.formkit-form[data-uid="2d2808eb13"] h3,.formkit-form[data-uid="2d2808eb13"] h4,.formkit-form[data-uid="2d2808eb13"] h5,.formkit-form[data-uid="2d2808eb13"] h6{color:inherit;font-size:inherit;font-weight:inherit;}.formkit-form[data-uid="2d2808eb13"] h2{font-size:1.5em;margin:1em 0;}.formkit-form[data-uid="2d2808eb13"] h3{font-size:1.17em;margin:1em 0;}.formkit-form[data-uid="2d2808eb13"] p{color:inherit;font-size:inherit;font-weight:inherit;}.formkit-form[data-uid="2d2808eb13"][data-format="modal"]{display:none;}.formkit-form[data-uid="2d2808eb13"] .formkit-input,.formkit-form[data-uid="2d2808eb13"] .formkit-select,.formkit-form[data-uid="2d2808eb13"] .formkit-checkboxes{width:100%;}.formkit-form[data-uid="2d2808eb13"] .formkit-button,.formkit-form[data-uid="2d2808eb13"] .formkit-submit{border:0;border-radius:8px;color:#ffffff;cursor:pointer;display:inline-block;text-align:center;font-size:16px;font-weight:600;cursor:pointer;margin-bottom:15px;overflow:hidden;padding:0;position:relative;vertical-align:middle;transition:all 0.3s ease;}.formkit-form[data-uid="2d2808eb13"] .formkit-button:hover,.formkit-form[data-uid="2d2808eb13"] .formkit-submit:hover{background-color:#2d4a30 !important;transform:translateY(-2px);box-shadow:0 6px 20px rgba(58,95,61,0.3);}.formkit-form[data-uid="2d2808eb13"] .formkit-button > span,.formkit-form[data-uid="2d2808eb13"] .formkit-submit > span{display:block;padding:14px 24px;}.formkit-form[data-uid="2d2808eb13"] .formkit-input{background:#ffffff;font-size:15px;padding:12px 16px;border:2px solid #e3e3e3;line-height:1.4;margin:0;transition:border-color ease-out 300ms;border-radius:8px;}.formkit-form[data-uid="2d2808eb13"] .formkit-input:focus{outline:none;border-color:#3A5F3D;box-shadow:0 0 0 3px rgba(58,95,61,0.1);}.formkit-form[data-uid="2d2808eb13"] .formkit-alert{background:#f9fafb;border:1px solid #e3e3e3;border-radius:8px;list-style:none;margin:25px auto;padding:12px;text-align:center;width:100%;}.formkit-form[data-uid="2d2808eb13"] .formkit-alert:empty{display:none;}.formkit-form[data-uid="2d2808eb13"] .formkit-alert-success{background:#d3fbeb;border-color:#10bf7a;color:#0c905c;}.formkit-form[data-uid="2d2808eb13"] .formkit-alert-error{background:#fde8e2;border-color:#f2643b;color:#ea4110;}.formkit-form[data-uid="2d2808eb13"]{box-shadow:0 10px 40px rgba(0,0,0,0.25);max-width:600px;overflow:hidden;border-radius:12px;}@media only screen and (min-width:800px){.formkit-form[data-uid="2d2808eb13"]{min-width:500px;}}.formkit-form[data-uid="2d2808eb13"] [data-style="full"]{width:100%;display:block;}.formkit-form[data-uid="2d2808eb13"] .formkit-background{background-position:center center;background-size:cover;min-height:200px;border-radius:12px 0 0 12px;}.formkit-form[data-uid="2d2808eb13"] .formkit-column{padding:40px 32px;position:relative;}.formkit-form[data-uid="2d2808eb13"] .formkit-header{margin-top:0;margin-bottom:24px;}.formkit-form[data-uid="2d2808eb13"] .formkit-field{margin:0 0 20px 0;}.formkit-form[data-uid="2d2808eb13"] .formkit-fields .formkit-submit{margin-top:8px;width:100%;}.formkit-form[data-uid="2d2808eb13"] .formkit-disclaimer{margin:0 0 0 0;padding-top:16px;}.formkit-form[data-uid="2d2808eb13"][min-width~="600"] [data-style="full"]{display:grid;grid-template-columns:40% 60%;}.formkit-form[data-uid="2d2808eb13"][min-width~="600"] .formkit-column{padding:40px;}</style>
+</form>
+
 </body>
 </html>
